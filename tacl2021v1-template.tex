@@ -1,0 +1,1363 @@
+% File tacl2021v1.tex
+% Dec. 15, 2021
+
+% The English content of this file was modified from various *ACL instructions
+% by Lillian Lee and Kristina Toutanova
+%
+% LaTeXery is mostly all adapted from acl2018.sty.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{times,latexsym}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+%% Package options:
+%% Short version: "hyperref" and "submission" are the defaults.
+%% More verbose version:
+%% Most compact command to produce a submission version with hyperref enabled
+%%    \usepackage[]{tacl2021v1}
+%% Most compact command to produce a "camera-ready" version
+%%    \usepackage[acceptedWithA]{tacl2021v1}
+%% Most compact command to produce a double-spaced copy-editor's version
+%    \usepackage[acceptedWithA,copyedit]{tacl2021v1}
+%
+%% If you need to disable hyperref in any of the above settings (see Section
+%% "LaTeX files") in the TACL instructions), add ",nohyperref" in the square
+%% brackets. (The comma is a delimiter in case there are multiple options specified.)
+
+% \usepackage{tacl2021v1}
+\usepackage[acceptedWithA]{tacl2021v1}
+% \setlength\titlebox{10cm} % <- for Option 2 below
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage[inline]{enumitem} 
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{algorithmic}
+\usepackage{amsfonts}
+\usepackage{subfigure}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{arydshln}
+\usepackage{bbm}
+\usepackage{bm}        % for \bm
+
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\definecolor{celestialblue}{rgb}{0.29, 0.59, 0.82}
+\definecolor{amber}{rgb}{1.0, 0.75, 0.0}
+\definecolor{palechestnut}{rgb}{0.87, 0.68, 0.69}
+\usepackage{listings}
+\newcommand{\mypink}[1]{\textcolor{palechestnut}{#1}}
+\newcommand{\myyellow}[1]{\textcolor{amber}{#1}}
+\newcommand{\myblue}[1]{\textcolor{celestialblue}{#1}}
+
+\newcommand{\agentname}
+{PLAYER*}
+% {{\fontfamily{qag}\selectfont{\textit{Player*}}}}
+
+\definecolor{yellow}{HTML}{F6BD60}
+\definecolor{white}{HTML}{F7EDE2}
+\definecolor{pink}{HTML}{F5CAC3}
+\definecolor{tale}{HTML}{84A59D}
+\definecolor{red}{HTML}{F28482}
+\definecolor{green}{HTML}{8EC07C}
+\definecolor{orange}{HTML}{FE8019}
+\definecolor{grey}{HTML}{EBDBB2}
+\definecolor{brain}{HTML}{FFABBE}
+\definecolor{blue}{HTML}{076678}
+\definecolor{narrative}{HTML}{458588}
+
+
+
+\lstset{
+  basicstyle=\ttfamily,
+  frame=single,
+  % backgroundcolor=\color{gray!10},
+  % rulecolor=\color{gray!50},
+  breaklines=true,
+  captionpos=b,
+  escapeinside={(*@}{@*)},
+  breakindent=0pt,
+  linewidth=\linewidth,
+  basicstyle=\small\ttfamily,
+}
+%%%% Material in this block is specific to generating TACL instructions
+\usepackage{xspace,mfirstuc,tabulary}
+\newcommand{\dateOfLastUpdate}{Dec. 15, 2021}
+\newcommand{\styleFileVersion}{tacl2021v1}
+
+\newcommand{\ex}[1]{{\sf #1}}
+
+\newif\iftaclinstructions
+\taclinstructionsfalse % AUTHORS: do NOT set this to true
+\iftaclinstructions
+\renewcommand{\confidential}{}
+\renewcommand{\anonsubtext}{(No author info supplied here, for consistency with
+TACL-submission anonymization requirements)}
+\newcommand{\instr}
+\fi
+
+%
+\iftaclpubformat % this "if" is set by the choice of options
+\newcommand{\taclpaper}{final version\xspace}
+\newcommand{\taclpapers}{final versions\xspace}
+\newcommand{\Taclpaper}{Final version\xspace}
+\newcommand{\Taclpapers}{Final versions\xspace}
+\newcommand{\TaclPapers}{Final Versions\xspace}
+\else
+\newcommand{\taclpaper}{submission\xspace}
+\newcommand{\taclpapers}{{\taclpaper}s\xspace}
+\newcommand{\Taclpaper}{Submission\xspace}
+\newcommand{\Taclpapers}{{\Taclpaper}s\xspace}
+\newcommand{\TaclPapers}{Submissions\xspace}
+\fi
+
+%%%% End TACL-instructions-specific macro block
+%%%%
+
+\title{PLAYER*: Enhancing LLM-based Multi-Agent Communication and Interaction in Murder Mystery Games}
+
+% Author information does not appear in the pdf unless the "acceptedWithA" option is given
+
+% The author block may be formatted in one of two ways:
+
+% Option 1. Author’s address is underneath each name, centered.
+
+
+\author{Qinglin Zhu$^{1*}$, Runcong Zhao$^{1*}$, Bin Liang$^{4,5}$, Jinhua Du$^2$, \textbf{ Lin Gui$^1$}, Yulan He$^{1,3}$\\
+  $^1$King's College London, 
+  $^2$Huawei London Research Centre, 
+  $^3$The Alan Turing Institute,\\
+  $^4$The Chinese University of Hong Kong, 
+  $^5$MoE Lab, CUHK\\
+  \texttt{\{qinglin.1.zhu,runcong.zhao\}@kcl.ac.uk}, 
+  \texttt{bin.liang@cuhk.edu.hk}\\
+  \texttt{\{jinhua.du\}@huawei.com},  
+  \texttt{\{lin.1.gui,yulan.he\}@kcl.ac.uk} }
+  
+% \def\thefootnote{*}\footnotetext{Equal contribution.}\def\thefootnote{\arabic{footnote}}
+
+\begin{document}
+\maketitle
+
+ % \def\thefootnote{*}\footnotetext{Equal contribution.}\def\thefootnote{\arabic{footnote}}
+
+\begin{abstract}
+We introduce WellPlay, a reasoning dataset for multi-agent conversational inference in Murder Mystery Games (MMGs). WellPlay comprises  2,399 inferential questions across 25 games, spanning objectives, reasoning, and relationship understanding, and establishes a systematic benchmark for evaluating agent reasoning abilities in complex social settings. Building on this foundation, we present PLAYER*, a novel framework for Large Language Model (LLM)-based agents in MMGs. MMGs pose unique challenges, including undefined state spaces, absent intermediate rewards, and the need for strategic reasoning through natural language. PLAYER* addresses these challenges with a sensor-based state representation and an information-driven strategy that optimises questioning and suspect pruning. Experiments show that PLAYER* outperforms existing methods in reasoning accuracy, efficiency, and agent-human interaction, advancing reasoning agents for complex social scenarios. Furthermore, we demonstrate that PLAYER* generalises to real-world negotiations, achieving state-of-the-art results on a public bargaining dialogue dataset.
+
+
+\end{abstract}
+
+
+% Uncomment the following to link to your code, datasets, an extended version or similar.
+%
+% \begin{links}
+%     \link{Code}{https://aaai.org/example/code}
+%     \link{Datasets}{https://aaai.org/example/datasets}
+%     \link{Extended version}{https://aaai.org/example/extended-version}
+% \end{links}
+
+
+
+%\input{Introduction_v1}
+\input{Introduction_v2}
+
+
+
+\section{The WellPlay Dataset} 
+
+%\subsection{Details of Dataset}\label{appendix:dataset}
+
+\begin{table*}[ht!]
+\centering
+\resizebox{0.80 \linewidth}{!}{
+\begin{tabular}{ccccrrrcccc}
+\toprule
+\multicolumn{1}{c}{\multirow{2}{*}{\textbf{MMG}}} & \multicolumn{1}{c}{\multirow{2}{*}{\textbf{\#Agents}}} & \multicolumn{1}{c}{\multirow{2}{*}{\textbf{\#Victims}}} & \multicolumn{2}{c}{\textbf{\#token(CN)}} & \multicolumn{2}{c}{\textbf{\#token(EN)}} &  \multicolumn{4}{c}{\textbf{Question}}    \\ 
+\cmidrule(lr){4-5}  \cmidrule(lr){6-7}\cmidrule(lr){8-11}
+&         &              & \textbf{avg}& \textbf{overall}&\textbf{ avg}& \textbf{overall}& \textbf{Objective}& \textbf{Reasoning}& \textbf{Relations}& \textbf{overall}\\ 
+\midrule
+\emph{Death Wears White}        & 9 & 1 & 2,025 & 18,221  & 1,730 & 15,571 & 10 & 102 & 72  & 184 \\
+\emph{Ghost Revenge}            & 7 & 3 & 3,819 & 26,730  & 3,922 & 27,455 & 19 & 152 & 69  & 240 \\
+\emph{Death Salute}             & 6 & 1 & 1,221 & 7,326   & 1,059 & 6,355  & 5  & 25  & 60  & 90  \\
+\emph{Danshui Villa}            & 7 & 2 & 3,452 & 24,162  & 3,291 & 23,039 & 12 & 128 & 63  & 203 \\
+\emph{Unfinished Love}          & 7 & 2 & 1,764 & 12,346  & 1,629 & 11,403 & 12 & 61  & 72  & 145 \\
+\emph{Cruise Incident}          & 5 & 1 &   837 & 4,186   &   803 & 4,015  & 4  & 24  & 30  & 58  \\
+\emph{Sin}                      & 4 & 1 & 1,392 & 5,568   & 1,358 & 5,431  & 3  & 20  & 21  & 44  \\
+\emph{Deadly Fountain}          & 4 & 1 & 1,239 & 4,955   & 1,163 & 4,653  & 3  & 21  & 12  & 36  \\
+\emph{The Gate of Eternal Life} & 5 & 1 & 1,095 & 5,477   & 1,083 & 5,414  & 4  & 20  & 50  & 74  \\
+\emph{Bell Tower in the Rain}   & 6 & 1 & 1,265 & 7,592   & 1,195 & 7,168  & 5  & 25  & 40  & 70  \\
+\emph{Sea of Blood}             & 5 & 2 & 1,919 & 9,594   & 1,731 & 8,657  & 8  & 40  & 35  & 83  \\
+\emph{Unbelievable Incident}    & 5 & 1 & 2,090 & 10,451  & 2,000 & 9,998  & 4  & 24  & 15  & 43  \\
+\emph{Ximen’s Change}           & 5 & 1 & 1,144 & 5,718   & 1,028 & 5,140  & 4  & 20  & 50  & 74  \\
+\emph{Ten Years}                & 5 & 1 & 1,379 & 6,894   & 1,568 & 7,839  & 4  & 20  & 50  & 74  \\
+\emph{Desperate Sunshine}       & 4 & 1 & 2,299 & 9,195   & 2,193 & 8,771  & 3  & 18  & 36  & 57  \\
+\emph{Terrifying Premiere}      & 5 & 1 & 1,088 & 5,438   &   958 & 4,791  & 4  & 20  & 50  & 74  \\
+\emph{Castle Mystery}           & 6 & 1 & 1,254 & 7,525   & 1,154 & 6,926  & 5  & 25  & 52  & 82  \\
+\emph{Passing Calamity}         & 5 & 1 & 1,239 & 6,193   & 1,129 & 5,647  & 4  & 20  & 50  & 74  \\
+\emph{Solitary Boat Firefly}    & 6 & 4 & 6,297 & 37,782  & 6,695 & 40,168 & 20 & 109 & 69  & 198 \\
+\emph{Peace Hotel}              & 5 & 1 & 1,885 & 9,426   & 1,733 & 8,667  & 4  & 20  & 30  & 54  \\
+\emph{Heart-Purging Morgue}     & 5 & 1 & 1,287 & 6,433   & 1,183 & 5,916  & 4  & 20  & 30  & 54  \\
+\emph{Manna}                    & 6 & 3 & 6,323 & 37,938  & 6,419 & 38,512 & 24 & 123 & 88  & 235 \\
+\emph{Eye of Blood}             & 6 & 1 & 1,216 & 7,293   &   969 & 5,816  & 5  & 25  & 42  & 72  \\
+\emph{Riverside Inn}            & 4 & 1 & 1,271 & 5,083   & 1,232 & 4,928  & 3  & 18  & 18  & 39  \\
+\emph{Endless Journey}          & 4 & 1 &   899 & 3,594   & 1,501 & 6,005  & 3  & 15  & 24  & 42  \\
+\midrule
+\textbf{Avg}  & 5.4 & 1.4 & 1,988 & 11,405 & 1,949 & 11,131 & 7.0 & 43.8 & 45.1 & 96.0 \\
+\textbf{Sum}  & 136 & 35 & 49,696 & 285,120 & 48,727 & 278,285 & 176 & 1,095 & 1,128 & 2,399 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Dataset Statistics. \textit{Agents} is the count of players, \textit{Victims} is the number of victims, \#\textit{token(CN)} and \#\textit{token(EN)} are the token counts in the Chinese and English dataset versions, respectively. \textit{Avg} shows the average script length per character, \textit{Overall} is the total script token count, and \textit{Question} enumerates the number of questions by types. The number of evaluation questions varies based on script complexity, with more complex scripts generating a larger volume of questions. }
+\label{tab:dataset_statistic}
+\end{table*}
+
+
+%\paragraph{Problem Setting} 
+\paragraph{Dataset Setting}
+%In response to the complexities of social interactions in settings such as MMGs, we have developed an innovative interactive framework tailored to such scenarios. 
+WellPlay is a dataset constructed from MMG scenarios, designed to evaluate multi-agent complex social reasoning abilities.
+%This framework entails the creation of 
+Each scenario defines a set of agents \(\mathcal{A} = \{a_i\}_{i=1}^{N_a}\) and a set of victims \(\mathcal{V} = \{v_k\}_{k=1}^{N_v}\), where \( N_a \) and \( N_v \) denote the numbers of playable characters and victims, respectively. Each agent \(a_i\) is initialised with the following: \\
+(1) \textbf{Role $\mathbf{r}_i = \{r_{ik}\}_{k=1}^{N_v}$}: Whether or not they are the murderer of each victim;\\
+(2) \textbf{Role background script \(C_i\)}: Crafted from the unique viewpoint of \(a_i\); \\
+(3) \textbf{Objectives 
+$\mathbf{o}_i = \{o_{ij}\}_{j=1}^{N_{o_{i}}}$}: 
+A set of \( N_{o_i} \) goals assigned to agent \( a_i \) within the game.
+
+In addition, Game Rules are also provided to Agents as essential information. 
+
+
+
+
+\paragraph{Dataset}
+While the original MMG scripts provide basic annotations of character relationships \citep{conan-zhao2024}, they are insufficient for evaluating an agent’s understanding of the full game context, situational reasoning, and decision-making abilities.
+To address this limitation, we designed a comprehensive set of evaluation questions and annotated the dataset accordingly. 
+%To establish a quantifiable evaluation method, 
+We employ multiple-choice questions focusing on \emph{factual information} to ensure a quantifiable evaluation and minimise controversy. We have recruited four annotators to label inferential questions on:
+
+
+(1) \emph{Objective}. Including shared objectives, such as identifying the perpetrator(s), and individual objectives, such as determining who stoles the wallet, for each character in the game.
+
+(2) \emph{Reasoning}. This entails questions that delve into the reasoning behind provided answers, relating to agents' objectives, including:
+Who; %(identifying the perpetrator)
+What (the nature of the incident, such as murder, theft, or disappearance);
+When (the time of the incident);
+Where (the location of the incident);
+Cause (e.g., shooting, poisoning, stabbing); 
+Motive (e.g., crime of passion, vendetta, or manslaughter).
+
+(3) \emph{Relations}. This includes interpersonal relationships between victims and others, as well as relationships among suspects, with labels adapted from the Conan dataset \citep{conan-zhao2024}.
+
+
+WellPlay encompasses 25 MMGs, comprising a total of  2,399 evaluation questions (examples presented in Table~\ref{tab:question_example}). On average, each game features 5.4 agents and 1.4 victims (see Table~\ref{tab:dataset_statistic}).  
+
+
+\section{\agentname \ }
+
+
+\begin{figure*}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{player_overall.pdf}
+    \caption{\textbf{Search and Approximate.} 
+    \agentname \  generates questions based on character states, selecting agents to question based on past observations of critical information and the likelihood of uncovering more. The goal is to minimise the suspect list.}
+    \label{fig:search-approximate}
+\end{figure*}
+
+
+\agentname \ approximates the search domain through sampling, and plans the shortest path to the agent's objective by prioritising searches based on the quality of potential solutions. As illustrated in Figure~\ref{fig:search-approximate}, this framework is fundamentally composed of two key components: (1) \emph{Search via sensor-based state matching:} \agentname \  searches for the murderer based on their proximity to the ideal murderer in the language space.
+(2) \emph{Approximation with a pruner:} \agentname \  focuses on a subset of characters that are highly suspicious of being a murderer, and decides whom to query based on this suspect list. 
+
+In MMGs, the suspect status is \( \mathbf{s_i} = \left[ s_{ijk} \right]_{j=1, k=1, j \neq i}^{N_a, N_v} \), where $s_{ijk} \in [0, 1]$. Here, \( s_{ijk} \) encodes agent \( a_i \)'s beliefs about player $a_j$'s likelihood of being victim \( v_k \)'s murderer. In our setting, $s_{ijk}$ is set to be discrete ($\in \{0,1\}$), representing suspect and non-suspect.
+While our list of suspects is finite, our actual search space $L \in \mathbb{R}^d$ is continuous and high-dimensional, encoding character-level semantics such as emotion, motivation, and relationships derived from language model embeddings.
+It encompasses the dynamics of relationships, perceptions towards the agent, and hidden secrets. 
+
+
+
+
+\paragraph{Search via Sensor-based State Matching}
+
+To effectively model suspects within a continuous language domain, we introduce a set of \textbf{domain-specific sensors} designed to capture essential attributes of each agent (player). Specifically, we represent each agent \( a_i \) using a vector \( \mathbf{u}_i = (e_i, m_i, p_i, \dots) \) in the state space \( L \), where each dimension reflects a distinct sensor reading. These sensors include \emph{emotion} (\( e_i \)), which assesses an agent's feelings about the crime or other characters; \emph{motivation} (\( m_i \)), indicating potential incentives such as revenge or greed; and \emph{opportunity} (\( p_i \)), determining whether the agent could realistically commit the crime. The selection of these attributes leverages established sociological and psychological theories \citep{social-impact-1981latane, self-enhancement-bias-2021zhao, psychological-distance-2010trope}, ensuring they capture attributes crucial for crime-solving.
+
+Initially, we establish a murderer profile \( \mathbf{h}_k \) for each victim \( v_k \), using narrative priors reflecting attributes like strong motive, negative emotion, and sufficient opportunity. This profile dynamically evolves as the game progresses and new evidence emerges.
+We then define the binary suspect status of agent \( a_j \) regarding victim \( v_k \) as follows: $s_{jk} = \text{LLM}(\mathbf{u}_j, \mathbf{h}_k)$,
+indicating whether the agent's sensor-based state aligns sufficiently with the inferred murderer profile.
+
+Our method involves iteratively \textbf{sampling} and \textbf{updating} each suspect's state to fulfill two core objectives: (1) \textbf{Profile Alignment:} Estimating how closely each suspect’s attributes align with the evolving profile of the murderer. After each round of questioning or discovery, sensor readings are updated to reflect new evidence, recalculating each agent’s alignment with the murderer profile.
+(2) \textbf{Targeted Inquiry:} Generating precise questions to resolve ambiguities in suspect states. We formulate the question generation process as \( q = g(\mathbf{u}_i, X) \), where \( g \) is a language model informed by relevant context \( X \), obtained through Retrieval-Augmented Generation (RAG). By concentrating on uncertain or suspicious sensor values, such as unclear motives or contradictory emotional signals, the agent strategically designs questions to reduce state ambiguity and efficiently narrow down potential suspects.
+
+
+
+\paragraph{Approximation with a pruner}
+Following the questioning step, agents receive responses from the questioned agent as well as dialogue among other agents. Each agent then updates its beliefs about the murderer, as well as the character states of other agents. In human gameplay, players often form judgments regarding the scenario and focus on a subset of highly suspicious individuals. This strategic refinement process is crucial for conserving cognitive resources and enhancing the efficacy of inferential reasoning. Inspired by the human thinking process, we also enable agents to consider the suspect list. 
+In an MMG with $N_a$ players, to find out who is the murderer $Y$ of a given victim $v_k$, we define the entropy to be 
+$\mathrm{H} = -\ln(\frac{1}{n})$, where $n$ is the number of suspects in the agent's suspect list. Based on the size of the suspect list for each round of the game, the agent can calculate the corresponding entropy. The target is to minimise this entropy. 
+The initial entropy is $\mathrm{H}_0 = -\ln(\frac{1}{N_a-1})$, where everyone except the agent itself, who aims to find the murderers, are all suspects, representing the uncertainty about who the murderer is at the start of the game. 
+At each round \( i \), we select only one character for questioning. The information gain for the selected character \( c^* \) in this round is: 
+\begin{equation}
+\mathrm{IG}_{i, c^*} = \mathrm{H}_{i-1} - \mathrm{H}_i.
+\end{equation}
+This value quantifies the reduction in uncertainty about the murderer's identity after questioning \( c^* \). If questioning this character reduces the suspect list, then \( \mathrm{H}_i < \mathrm{H}_{i-1} \), making \( \mathrm{IG}_{i, c^*} \) positive, indicating useful information was obtained. Conversely, if questioning does not lead to any reduction in the suspect list, then \( \mathrm{IG}_{i, c^*} \) is zero or negative, implying no valuable information was gained, and potentially even introducing noise into the reasoning process.
+For all other characters who were not questioned in this round (\( c \neq c^* \)), the information gain remains zero:
+$\mathrm{IG}_{i, c} = 0, \forall c \neq c^*.$
+The accumulated historical IG for character $c$ across rounds is: $\mathrm{IG}_{1:i, c} = [\mathrm{IG}_{1, c}, ..., \mathrm{IG}_{i, c}].$ 
+The weighted historical IG is:
+\begin{equation}
+\mathrm{IG}_{\text{weighted}, c}[i] = \frac{\sum_{j < i} w_j \cdot \mathrm{IG}_{j, c}}{\sum_{j < i} w_j},
+\end{equation}
+where the weight \( w_j = e^{-(i - j)} \) ensures that more recent rounds contribute more significantly to the final score.
+Open-source projects such as Llama could introduce strong bias as they usually focus on one suspect \cite{DBLP:journals/corr/abs-2310-18940}. To mitigate this, we propose a heuristic estimator based on prompting. Specifically, we first prompt the LLM to assess whether questioning a given character would yield information gain. By directly leveraging the LLM's probability distribution, we obtain an expected information gain in the range \([0,1]\):
+\begin{equation}
+E[\mathrm{IG}_{i+1}] =
+\begin{cases}
+p_{\text{yes}}, & \text{if LLM returns ``yes''} \\
+1 - p_{\text{no}}, & \text{if LLM returns ``no''}
+\end{cases}
+\end{equation} 
+where \( p_{\text{yes}} \) and \( p_{\text{no}} \) represent the probabilities assigned by the LLM to the ``yes'' and ``no'' responses, respectively.
+We then integrate historical and expected information gain to determine who to ask in the next round. The score for each candidate character \( c \) is:
+\begin{equation}
+\text{Score}_c = \beta \mathrm{IG}_{\text{weighted}}[i] + (1-\beta) E[\mathrm{IG}_{i+1, c}],
+\end{equation}
+The agent selects the character with the highest score:
+\begin{equation}
+c^* = \arg\max_{c} \text{Score}_c.
+\end{equation}
+In addition, we also implement an $\epsilon$-greedy strategy to choose a random character with probability $\epsilon$, and the highest-scoring character with probability $1-\epsilon$ to balance exploration and exploitation. 
+The detailed procedure is in Algorithm~\ref{alg:player}.
+\begin{algorithm}[th]
+\algsetup{linenosize=\tiny}
+\small
+\caption{\agentname\ Framework} \label{alg:player}
+\LinesNumbered
+\KwIn{Agents $\mathcal{A} = \{a_i\}_{i=1}^{N_a}$, Victims $\mathcal{V} = \{v_k\}_{k=1}^{N_v}$, Max round $n$}
+\KwOut{Evaluation of Results}
+
+$current\_round \gets 0$ \\
+\textbf{Init:} Character states $\mathbf{u}$, Suspicious states $\mathbf{s}$ \\
+
+\While{$current\_round \leq n$}{
+    \tcp{Search via state matching}
+    \For{$i = 1$ \KwTo $N_a$}{
+        \For{$k = 1$ \KwTo $N_v$}{
+            $suspect\_list_{ik} \gets$ \texttt{Suspect\_Generation}($s_{ik}$) \\
+
+            \For{each $a_j \in \mathcal{A} $}{
+                $score_j \gets \beta \cdot \texttt{HistoricalIG}(a_j) + (1 - \beta) \cdot \texttt{ExpectedIG}(a_j)$
+            }
+            $a_j^* \gets \arg\max_{a_j} score_j$ \\
+
+            $q \gets$ \texttt{GenerateQuestion}($a_j^*, v_k, \mathbf{u}_{j^*}$) \\
+            $r \gets$ \texttt{GetReply}($a_j^*, q$) \\
+            \texttt{UpdateMemory}($a_i, r$)
+        }
+    }
+
+    \tcp{Approximation with a pruner}
+    \For{$i = 1$ \KwTo $N_a$}{
+        \For{$k = 1$ \KwTo $N_v$}{
+            $\mathcal{M}_{ik} \gets$ \texttt{RetrieveMemory}($a_i, v_k$) 
+            $s_{ik} \gets$ \texttt{Update\_s}($a_i, v_k, \mathcal{M}_{ik}$)
+        }
+    }
+
+    $current\_round \gets current\_round + 1$
+}
+\end{algorithm}
+
+
+
+
+\section{Experiments}
+
+
+\begin{table*}[!htbp]
+\centering
+\resizebox{0.91 \linewidth}{!}{
+\begin{tabular}{ccc|cccc|cccc|cccc}
+\toprule
+\multirow{2}{*}{\textbf{Script}} & \multirow{2}{*}{\textbf{Evaluation}} & \multirow{2}{*}{\textbf{\#QA}} 
+& \multicolumn{4}{c}{\textbf{GPT-4o mini}} 
+& \multicolumn{4}{c}{\textbf{Qwen2.5-32B-Ins}}
+& \multicolumn{4}{c}{\textbf{Qwen2.5-72B-Ins}} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+ &  &  & \textbf{Werewolf} & \textbf{O-CoT} & \textbf{ThinkThrice} & \textbf{\agentname} 
+ & \textbf{Werewolf} & \textbf{O-CoT} & \textbf{ThinkThrice} & \textbf{\agentname} 
+ & \textbf{Werewolf} & \textbf{O-CoT} & \textbf{ThinkThrice} & \textbf{\agentname} \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Death Wears White}\\ \emph{(9 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 10 $    & $.033_{\pm.047}$ & $.100_{\pm.082}$ & $.133_{\pm.047}$ & $.300_{\pm.082}$ & $.033_{\pm.047}$ & $.067_{\pm.047}$ & $.267_{\pm.094}$ & $.200_{\pm.082}$ & $.067_{\pm.047}$ & $.100_{\pm.000}$ & $.067_{\pm.047}$ & $.200_{\pm.141}$ \\
+&    Reasoning   &  $ 102 $      & $.461_{\pm.024}$ & $.425_{\pm.012}$ & $.438_{\pm.012}$ & $.611_{\pm.028}$ & $.458_{\pm.009}$ & $.467_{\pm.018}$ & $.441_{\pm.021}$ & $.539_{\pm.008}$ & $.408_{\pm.017}$ & $.467_{\pm.020}$ & $.448_{\pm.018}$ & $.585_{\pm.017}$ \\
+&    Relations   &  $ 72 $    & $.667_{\pm.020}$ & $.616_{\pm.013}$ & $.620_{\pm.024}$ & $.657_{\pm.029}$ & $.699_{\pm.029}$ & $.764_{\pm.030}$ & $.764_{\pm.023}$ & $.741_{\pm.036}$ & $.630_{\pm.024}$ & $.648_{\pm.017}$ & $.606_{\pm.026}$ & $.731_{\pm.026}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Ghost Revenge}\\ \emph{(7 players, 3 victims)}}}
+&   Win Rate  &   -   & $.222_{\pm.157}$ & $.111_{\pm.157}$ & $.000_{\pm.000}$ & $.444_{\pm.157}$ & $.333_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.000}$ & $.333_{\pm.000}$ & $.111_{\pm.157}$ & $.333_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.000}$ \\
+&    Objective   &   $ 19 $    & $.246_{\pm.050}$ & $.175_{\pm.066}$ & $.211_{\pm.043}$ & $.386_{\pm.066}$ & $.333_{\pm.066}$ & $.088_{\pm.025}$ & $.316_{\pm.043}$ & $.351_{\pm.066}$ & $.298_{\pm.025}$ & $.386_{\pm.025}$ & $.228_{\pm.025}$ & $.281_{\pm.050}$ \\
+&    Reasoning   &  $ 152 $      & $.461_{\pm.009}$ & $.463_{\pm.016}$ & $.434_{\pm.025}$ & $.542_{\pm.019}$ & $.452_{\pm.012}$ & $.461_{\pm.027}$ & $.458_{\pm.014}$ & $.511_{\pm.017}$ & $.458_{\pm.006}$ & $.498_{\pm.011}$ & $.504_{\pm.011}$ & $.520_{\pm.014}$ \\
+&    Relations   &  $ 69 $    & $.589_{\pm.036}$ & $.411_{\pm.030}$ & $.512_{\pm.007}$ & $.517_{\pm.049}$ & $.671_{\pm.030}$ & $.599_{\pm.018}$ & $.652_{\pm.012}$ & $.686_{\pm.058}$ & $.444_{\pm.036}$ & $.396_{\pm.025}$ & $.488_{\pm.014}$ & $.522_{\pm.024}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Death Salute}\\ \emph{(6 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 5 $    & $.200_{\pm.000}$ & $.067_{\pm.094}$ & $.133_{\pm.094}$ & $.600_{\pm.000}$ & $.000_{\pm.000}$ & $.067_{\pm.094}$ & $.200_{\pm.163}$ & $1.000_{\pm.000}$ & $.133_{\pm.094}$ & $.000_{\pm.000}$ & $.133_{\pm.094}$ & $.333_{\pm.094}$ \\
+&    Reasoning   &  $ 25 $      & $.573_{\pm.019}$ & $.413_{\pm.050}$ & $.413_{\pm.075}$ & $.520_{\pm.033}$ & $.787_{\pm.050}$ & $.640_{\pm.033}$ & $.453_{\pm.038}$ & $.720_{\pm.033}$ & $.533_{\pm.019}$ & $.560_{\pm.033}$ & $.480_{\pm.057}$ & $.693_{\pm.038}$ \\
+&    Relations   &  $ 60 $    & $.689_{\pm.028}$ & $.628_{\pm.031}$ & $.661_{\pm.016}$ & $.717_{\pm.014}$ & $.717_{\pm.036}$ & $.706_{\pm.021}$ & $.683_{\pm.036}$ & $.717_{\pm.000}$ & $.711_{\pm.028}$ & $.739_{\pm.028}$ & $.650_{\pm.049}$ & $.744_{\pm.016}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Danshui Villa}\\ \emph{(7 players, 2 victims)}}}
+&   Win Rate  &   -   & $.167_{\pm.236}$ & $.333_{\pm.236}$ & $.333_{\pm.236}$ & $.500_{\pm.000}$ & $.333_{\pm.236}$ & $.500_{\pm.000}$ & $.667_{\pm.236}$ & $.500_{\pm.000}$ & $.167_{\pm.236}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.500_{\pm.000}$ \\
+&    Objective   &   $ 12 $    & $.306_{\pm.039}$ & $.361_{\pm.039}$ & $.389_{\pm.039}$ & $.472_{\pm.079}$ & $.444_{\pm.079}$ & $.361_{\pm.039}$ & $.528_{\pm.171}$ & $.472_{\pm.039}$ & $.250_{\pm.068}$ & $.389_{\pm.039}$ & $.083_{\pm.000}$ & $.500_{\pm.068}$ \\
+&    Reasoning   &  $ 128 $      & $.398_{\pm.013}$ & $.391_{\pm.019}$ & $.414_{\pm.011}$ & $.464_{\pm.010}$ & $.372_{\pm.004}$ & $.424_{\pm.029}$ & $.398_{\pm.023}$ & $.440_{\pm.004}$ & $.297_{\pm.017}$ & $.398_{\pm.013}$ & $.339_{\pm.021}$ & $.435_{\pm.007}$ \\
+&    Relations   &  $ 63 $    & $.534_{\pm.027}$ & $.487_{\pm.020}$ & $.513_{\pm.033}$ & $.508_{\pm.039}$ & $.577_{\pm.046}$ & $.614_{\pm.020}$ & $.571_{\pm.013}$ & $.571_{\pm.013}$ & $.413_{\pm.022}$ & $.397_{\pm.034}$ & $.370_{\pm.027}$ & $.608_{\pm.007}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Unfinished Love}\\ \emph{(7 players, 2 victims)}}}
+&   Win Rate  &   -   & $.167_{\pm.236}$ & $.500_{\pm.000}$ & $.167_{\pm.236}$ & $.667_{\pm.236}$ & $.167_{\pm.236}$ & $.333_{\pm.236}$ & $.167_{\pm.236}$ & $.500_{\pm.000}$ & $.333_{\pm.236}$ & $.500_{\pm.000}$ & $.167_{\pm.236}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 12 $    & $.250_{\pm.068}$ & $.417_{\pm.000}$ & $.306_{\pm.039}$ & $.583_{\pm.118}$ & $.222_{\pm.079}$ & $.250_{\pm.068}$ & $.194_{\pm.039}$ & $.361_{\pm.039}$ & $.222_{\pm.104}$ & $.500_{\pm.000}$ & $.194_{\pm.039}$ & $.194_{\pm.079}$ \\
+&    Reasoning   &  $ 61 $      & $.568_{\pm.008}$ & $.617_{\pm.015}$ & $.519_{\pm.020}$ & $.678_{\pm.034}$ & $.530_{\pm.008}$ & $.557_{\pm.027}$ & $.601_{\pm.015}$ & $.590_{\pm.027}$ & $.672_{\pm.023}$ & $.486_{\pm.015}$ & $.590_{\pm.013}$ & $.634_{\pm.039}$ \\
+&    Relations   &  $ 72 $    & $.676_{\pm.046}$ & $.574_{\pm.013}$ & $.708_{\pm.011}$ & $.634_{\pm.017}$ & $.764_{\pm.023}$ & $.745_{\pm.007}$ & $.782_{\pm.013}$ & $.778_{\pm.011}$ & $.630_{\pm.047}$ & $.593_{\pm.017}$ & $.611_{\pm.011}$ & $.657_{\pm.024}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Oriental Star Cruise Incident}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ \\
+&    Objective   &   $ 4 $    & $.083_{\pm.118}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.583_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.250_{\pm.204}$ & $.167_{\pm.118}$ & $.500_{\pm.000}$ & $.167_{\pm.118}$ & $.333_{\pm.118}$ \\
+&    Reasoning   &  $ 24 $      & $.653_{\pm.039}$ & $.681_{\pm.052}$ & $.694_{\pm.020}$ & $.750_{\pm.034}$ & $.639_{\pm.020}$ & $.708_{\pm.059}$ & $.667_{\pm.000}$ & $.778_{\pm.071}$ & $.556_{\pm.039}$ & $.528_{\pm.020}$ & $.569_{\pm.039}$ & $.500_{\pm.068}$ \\
+&    Relations   &  $ 30 $    & $.722_{\pm.031}$ & $.533_{\pm.000}$ & $.678_{\pm.103}$ & $.744_{\pm.031}$ & $.833_{\pm.047}$ & $.789_{\pm.016}$ & $.700_{\pm.027}$ & $.711_{\pm.016}$ & $.689_{\pm.057}$ & $.689_{\pm.016}$ & $.667_{\pm.047}$ & $.644_{\pm.057}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Sin}\\ \emph{(4 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 3 $    & $.222_{\pm.157}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.778_{\pm.157}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.667_{\pm.000}$ & $1.000_{\pm.000}$ & $.778_{\pm.157}$ & $1.000_{\pm.000}$ \\
+&    Reasoning   &  $ 20 $      & $.683_{\pm.024}$ & $.533_{\pm.024}$ & $.683_{\pm.024}$ & $.750_{\pm.041}$ & $.717_{\pm.047}$ & $.550_{\pm.000}$ & $.633_{\pm.047}$ & $.700_{\pm.041}$ & $.683_{\pm.024}$ & $.667_{\pm.062}$ & $.800_{\pm.041}$ & $.567_{\pm.024}$ \\
+&    Relations   &  $ 21 $    & $.683_{\pm.059}$ & $.667_{\pm.000}$ & $.683_{\pm.022}$ & $.746_{\pm.022}$ & $.730_{\pm.059}$ & $.889_{\pm.022}$ & $.698_{\pm.045}$ & $.794_{\pm.022}$ & $.683_{\pm.045}$ & $.810_{\pm.039}$ & $.619_{\pm.067}$ & $.683_{\pm.045}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Deadly Fountain}\\ \emph{(4 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 3 $    & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.444_{\pm.157}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.222_{\pm.157}$ & $.222_{\pm.157}$ & $.222_{\pm.157}$ & $.222_{\pm.157}$ & $.333_{\pm.000}$ \\
+&    Reasoning   &  $ 21 $      & $.635_{\pm.022}$ & $.492_{\pm.022}$ & $.524_{\pm.039}$ & $.746_{\pm.045}$ & $.540_{\pm.022}$ & $.556_{\pm.022}$ & $.508_{\pm.045}$ & $.587_{\pm.022}$ & $.587_{\pm.022}$ & $.571_{\pm.000}$ & $.603_{\pm.022}$ & $.698_{\pm.022}$ \\
+&    Relations   &  $ 12 $    & $.611_{\pm.142}$ & $.389_{\pm.039}$ & $.583_{\pm.068}$ & $.722_{\pm.039}$ & $.583_{\pm.118}$ & $.667_{\pm.136}$ & $.667_{\pm.068}$ & $.667_{\pm.136}$ & $.500_{\pm.068}$ & $.583_{\pm.068}$ & $.667_{\pm.068}$ & $.667_{\pm.000}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{The Gate of Eternal Life}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.667_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ \\
+&    Objective   &   $ 4 $    & $.167_{\pm.118}$ & $.333_{\pm.118}$ & $.000_{\pm.000}$ & $.333_{\pm.236}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.500_{\pm.354}$ & $.250_{\pm.000}$ & $.000_{\pm.000}$ & $.250_{\pm.000}$ & $.333_{\pm.118}$ \\
+&    Reasoning   &  $ 20 $      & $.183_{\pm.024}$ & $.350_{\pm.041}$ & $.417_{\pm.024}$ & $.433_{\pm.024}$ & $.383_{\pm.024}$ & $.333_{\pm.047}$ & $.417_{\pm.024}$ & $.400_{\pm.071}$ & $.300_{\pm.071}$ & $.200_{\pm.041}$ & $.417_{\pm.047}$ & $.200_{\pm.041}$ \\
+&    Relations   &  $ 50 $    & $.613_{\pm.025}$ & $.660_{\pm.016}$ & $.753_{\pm.034}$ & $.700_{\pm.016}$ & $.840_{\pm.028}$ & $.933_{\pm.034}$ & $.780_{\pm.028}$ & $.893_{\pm.009}$ & $.720_{\pm.033}$ & $.720_{\pm.028}$ & $.693_{\pm.038}$ & $.833_{\pm.019}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Bell Tower in the Rain}\\ \emph{(6 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 5 $    & $.133_{\pm.094}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.267_{\pm.094}$ & $.067_{\pm.094}$ & $.000_{\pm.000}$ \\
+&    Reasoning   &  $ 25 $      & $.507_{\pm.019}$ & $.453_{\pm.019}$ & $.533_{\pm.038}$ & $.653_{\pm.038}$ & $.480_{\pm.033}$ & $.653_{\pm.019}$ & $.493_{\pm.068}$ & $.667_{\pm.019}$ & $.693_{\pm.019}$ & $.653_{\pm.019}$ & $.613_{\pm.075}$ & $.693_{\pm.038}$ \\
+&    Relations   &  $ 40 $    & $.558_{\pm.024}$ & $.475_{\pm.035}$ & $.625_{\pm.020}$ & $.592_{\pm.024}$ & $.817_{\pm.042}$ & $.808_{\pm.012}$ & $.850_{\pm.041}$ & $.950_{\pm.020}$ & $.575_{\pm.041}$ & $.508_{\pm.042}$ & $.508_{\pm.051}$ & $.750_{\pm.035}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Sea of Blood}\\ \emph{(5 players, 2 victims)}}}
+&   Win Rate  &   -   & $.500_{\pm.000}$ & $.500_{\pm.000}$ & $.667_{\pm.236}$ & $.500_{\pm.000}$ & $.333_{\pm.236}$ & $.833_{\pm.236}$ & $.167_{\pm.236}$ & $.500_{\pm.000}$ & $.167_{\pm.236}$ & $.000_{\pm.000}$ & $.500_{\pm.000}$ & $.333_{\pm.236}$ \\
+&    Objective   &   $ 8 $    & $.500_{\pm.000}$ & $.250_{\pm.000}$ & $.375_{\pm.177}$ & $.417_{\pm.156}$ & $.333_{\pm.156}$ & $.458_{\pm.059}$ & $.208_{\pm.059}$ & $.458_{\pm.059}$ & $.208_{\pm.059}$ & $.250_{\pm.000}$ & $.250_{\pm.000}$ & $.292_{\pm.118}$ \\
+&    Reasoning   &  $ 40 $      & $.500_{\pm.041}$ & $.392_{\pm.031}$ & $.483_{\pm.031}$ & $.558_{\pm.059}$ & $.408_{\pm.024}$ & $.550_{\pm.020}$ & $.442_{\pm.042}$ & $.567_{\pm.012}$ & $.475_{\pm.020}$ & $.508_{\pm.031}$ & $.500_{\pm.020}$ & $.683_{\pm.047}$ \\
+&    Relations   &  $ 35 $    & $.362_{\pm.075}$ & $.400_{\pm.062}$ & $.362_{\pm.036}$ & $.495_{\pm.027}$ & $.524_{\pm.082}$ & $.390_{\pm.059}$ & $.467_{\pm.013}$ & $.533_{\pm.049}$ & $.533_{\pm.036}$ & $.495_{\pm.059}$ & $.571_{\pm.062}$ & $.619_{\pm.049}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Unbelievable Incident}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 4 $    & $.083_{\pm.118}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.083_{\pm.118}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.250_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.083_{\pm.118}$ \\
+&    Reasoning   &  $ 24 $      & $.250_{\pm.034}$ & $.319_{\pm.079}$ & $.333_{\pm.034}$ & $.528_{\pm.020}$ & $.292_{\pm.000}$ & $.319_{\pm.020}$ & $.278_{\pm.020}$ & $.389_{\pm.020}$ & $.514_{\pm.020}$ & $.333_{\pm.000}$ & $.444_{\pm.020}$ & $.694_{\pm.039}$ \\
+&    Relations   &  $ 15 $    & $.689_{\pm.031}$ & $.689_{\pm.063}$ & $.733_{\pm.094}$ & $.756_{\pm.063}$ & $.756_{\pm.063}$ & $.822_{\pm.031}$ & $.733_{\pm.000}$ & $.822_{\pm.031}$ & $.600_{\pm.000}$ & $.600_{\pm.054}$ & $.533_{\pm.000}$ & $.667_{\pm.054}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Ximen’s Change}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 4 $    & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.583_{\pm.118}$ & $.000_{\pm.000}$ \\
+&    Reasoning   &  $ 20 $      & $.400_{\pm.000}$ & $.467_{\pm.024}$ & $.450_{\pm.041}$ & $.467_{\pm.047}$ & $.417_{\pm.024}$ & $.000_{\pm.000}$ & $.383_{\pm.024}$ & $.400_{\pm.000}$ & $.517_{\pm.024}$ & $.400_{\pm.000}$ & $.533_{\pm.024}$ & $.517_{\pm.024}$ \\
+&    Relations   &  $ 50 $    & $.740_{\pm.016}$ & $.647_{\pm.019}$ & $.773_{\pm.025}$ & $.753_{\pm.025}$ & $.860_{\pm.033}$ & $.000_{\pm.000}$ & $.873_{\pm.034}$ & $.987_{\pm.009}$ & $.747_{\pm.025}$ & $.667_{\pm.050}$ & $.873_{\pm.009}$ & $.873_{\pm.034}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Ten Years}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 4 $    & $.333_{\pm.118}$ & $.000_{\pm.000}$ & $.167_{\pm.236}$ & $.250_{\pm.000}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.083_{\pm.118}$ & $.750_{\pm.204}$ & $.583_{\pm.118}$ & $.833_{\pm.118}$ & $.583_{\pm.118}$ & $.250_{\pm.000}$ \\
+&    Reasoning   &  $ 20 $      & $.567_{\pm.047}$ & $.667_{\pm.047}$ & $.550_{\pm.000}$ & $.717_{\pm.024}$ & $.600_{\pm.041}$ & $.600_{\pm.041}$ & $.650_{\pm.041}$ & $.733_{\pm.103}$ & $.583_{\pm.024}$ & $.733_{\pm.024}$ & $.600_{\pm.000}$ & $.817_{\pm.024}$ \\
+&    Relations   &  $ 50 $    & $.653_{\pm.041}$ & $.607_{\pm.034}$ & $.653_{\pm.047}$ & $.713_{\pm.019}$ & $.640_{\pm.043}$ & $.707_{\pm.057}$ & $.633_{\pm.038}$ & $.747_{\pm.081}$ & $.373_{\pm.052}$ & $.520_{\pm.016}$ & $.460_{\pm.065}$ & $.633_{\pm.009}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Desperate Sunshine}\\ \emph{(4 players, 1 victim)}}}
+&   Win Rate  &   -   & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.667_{\pm.471}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.667_{\pm.471}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 3 $    & $.444_{\pm.157}$ & $.222_{\pm.157}$ & $.333_{\pm.000}$ & $.667_{\pm.272}$ & $.333_{\pm.272}$ & $.333_{\pm.000}$ & $.556_{\pm.157}$ & $.333_{\pm.000}$ & $.667_{\pm.000}$ & $.111_{\pm.157}$ & $.222_{\pm.157}$ & $.778_{\pm.157}$ \\
+&    Reasoning   &  $ 18 $      & $.741_{\pm.026}$ & $.741_{\pm.026}$ & $.722_{\pm.000}$ & $.759_{\pm.026}$ & $.741_{\pm.052}$ & $.778_{\pm.045}$ & $.741_{\pm.026}$ & $.778_{\pm.000}$ & $.815_{\pm.026}$ & $.815_{\pm.052}$ & $.778_{\pm.000}$ & $.778_{\pm.000}$ \\
+&    Relations   &  $ 36 $    & $.685_{\pm.013}$ & $.648_{\pm.013}$ & $.657_{\pm.013}$ & $.722_{\pm.023}$ & $.778_{\pm.023}$ & $.815_{\pm.013}$ & $.787_{\pm.013}$ & $.787_{\pm.035}$ & $.741_{\pm.013}$ & $.704_{\pm.035}$ & $.676_{\pm.026}$ & $.741_{\pm.013}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Terrifying Premiere}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 4 $    & $.000_{\pm.000}$ & $.083_{\pm.118}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.083_{\pm.118}$ & $.250_{\pm.000}$ & $.250_{\pm.204}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.500_{\pm.000}$ & $.000_{\pm.000}$ & $.833_{\pm.118}$ \\
+&    Reasoning   &  $ 20 $      & $.667_{\pm.085}$ & $.667_{\pm.024}$ & $.733_{\pm.024}$ & $.783_{\pm.085}$ & $.667_{\pm.024}$ & $.667_{\pm.024}$ & $.533_{\pm.047}$ & $.550_{\pm.041}$ & $.733_{\pm.024}$ & $.567_{\pm.024}$ & $.650_{\pm.041}$ & $.683_{\pm.024}$ \\
+&    Relations   &  $ 50 $    & $.520_{\pm.057}$ & $.500_{\pm.016}$ & $.613_{\pm.034}$ & $.607_{\pm.062}$ & $.707_{\pm.025}$ & $.593_{\pm.034}$ & $.620_{\pm.016}$ & $.733_{\pm.009}$ & $.467_{\pm.041}$ & $.573_{\pm.038}$ & $.500_{\pm.028}$ & $.667_{\pm.025}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Castle Mystery}\\ \emph{(6 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 5 $    & $.000_{\pm.000}$ & $.133_{\pm.094}$ & $.267_{\pm.094}$ & $.267_{\pm.094}$ & $.267_{\pm.094}$ & $.000_{\pm.000}$ & $.333_{\pm.094}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.333_{\pm.094}$ & $.267_{\pm.094}$ & $.000_{\pm.000}$ \\
+&    Reasoning   &  $ 25 $      & $.747_{\pm.050}$ & $.707_{\pm.050}$ & $.667_{\pm.050}$ & $.680_{\pm.033}$ & $.640_{\pm.000}$ & $.800_{\pm.033}$ & $.640_{\pm.065}$ & $.760_{\pm.033}$ & $.813_{\pm.050}$ & $.707_{\pm.038}$ & $.733_{\pm.019}$ & $.707_{\pm.050}$ \\
+&    Relations   &  $ 52 $    & $.737_{\pm.033}$ & $.724_{\pm.065}$ & $.724_{\pm.024}$ & $.782_{\pm.033}$ & $.840_{\pm.009}$ & $.853_{\pm.024}$ & $.827_{\pm.000}$ & $.853_{\pm.024}$ & $.744_{\pm.018}$ & $.590_{\pm.009}$ & $.763_{\pm.033}$ & $.827_{\pm.000}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Passing Calamity}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.667_{\pm.471}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 4 $    & $.250_{\pm.000}$ & $.167_{\pm.118}$ & $.167_{\pm.118}$ & $.250_{\pm.000}$ & $.167_{\pm.118}$ & $.000_{\pm.000}$ & $.167_{\pm.118}$ & $.167_{\pm.118}$ & $.667_{\pm.236}$ & $.417_{\pm.118}$ & $.000_{\pm.000}$ & $.583_{\pm.118}$ \\
+&    Reasoning   &  $ 20 $      & $.617_{\pm.024}$ & $.583_{\pm.094}$ & $.517_{\pm.062}$ & $.583_{\pm.024}$ & $.617_{\pm.024}$ & $.833_{\pm.024}$ & $.817_{\pm.047}$ & $.933_{\pm.024}$ & $.817_{\pm.024}$ & $.767_{\pm.024}$ & $.783_{\pm.024}$ & $.700_{\pm.071}$ \\
+&    Relations   &  $ 50 $    & $.520_{\pm.059}$ & $.480_{\pm.059}$ & $.560_{\pm.028}$ & $.667_{\pm.019}$ & $.827_{\pm.052}$ & $.767_{\pm.009}$ & $.787_{\pm.009}$ & $.813_{\pm.019}$ & $.540_{\pm.016}$ & $.367_{\pm.009}$ & $.580_{\pm.028}$ & $.693_{\pm.062}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Solitary Boat Firefly}\\ \emph{(6 players, 4 victims)}}}
+&   Win Rate  &   -   & $.417_{\pm.118}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.083_{\pm.118}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.250_{\pm.000}$ \\
+&    Objective   &   $ 20 $    & $.417_{\pm.062}$ & $.233_{\pm.024}$ & $.233_{\pm.024}$ & $.300_{\pm.071}$ & $.167_{\pm.047}$ & $.167_{\pm.024}$ & $.133_{\pm.062}$ & $.250_{\pm.041}$ & $.117_{\pm.062}$ & $.250_{\pm.071}$ & $.250_{\pm.000}$ & $.317_{\pm.062}$ \\
+&    Reasoning   &  $ 109 $      & $.355_{\pm.019}$ & $.358_{\pm.015}$ & $.358_{\pm.015}$ & $.428_{\pm.011}$ & $.373_{\pm.016}$ & $.339_{\pm.015}$ & $.394_{\pm.007}$ & $.413_{\pm.020}$ & $.407_{\pm.022}$ & $.459_{\pm.034}$ & $.376_{\pm.013}$ & $.456_{\pm.011}$ \\
+&    Relations   &  $ 69 $    & $.633_{\pm.025}$ & $.560_{\pm.018}$ & $.633_{\pm.027}$ & $.691_{\pm.036}$ & $.700_{\pm.025}$ & $.705_{\pm.025}$ & $.647_{\pm.018}$ & $.681_{\pm.059}$ & $.575_{\pm.014}$ & $.531_{\pm.007}$ & $.628_{\pm.007}$ & $.671_{\pm.030}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Peace Hotel}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.667_{\pm.471}$ \\
+&    Objective   &   $ 4 $    & $.083_{\pm.118}$ & $.083_{\pm.118}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.250_{\pm.000}$ & $.167_{\pm.118}$ & $.000_{\pm.000}$ & $.250_{\pm.204}$ & $.167_{\pm.118}$ & $.333_{\pm.118}$ & $.167_{\pm.118}$ & $.583_{\pm.236}$ \\
+&    Reasoning   &  $ 20 $      & $.700_{\pm.041}$ & $.700_{\pm.041}$ & $.683_{\pm.024}$ & $.717_{\pm.024}$ & $.567_{\pm.062}$ & $.583_{\pm.024}$ & $.667_{\pm.024}$ & $.650_{\pm.000}$ & $.683_{\pm.024}$ & $.667_{\pm.085}$ & $.717_{\pm.024}$ & $.700_{\pm.041}$ \\
+&    Relations   &  $ 30 $    & $.711_{\pm.016}$ & $.611_{\pm.016}$ & $.700_{\pm.027}$ & $.700_{\pm.054}$ & $.844_{\pm.016}$ & $.922_{\pm.031}$ & $.889_{\pm.042}$ & $.956_{\pm.042}$ & $.556_{\pm.057}$ & $.611_{\pm.031}$ & $.667_{\pm.054}$ & $.767_{\pm.027}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Heart-Purging Morgue}\\ \emph{(5 players, 1 victim)}}}
+&   Win Rate  &   -   & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ \\
+&    Objective   &   $ 4 $    & $.333_{\pm.118}$ & $.167_{\pm.118}$ & $.333_{\pm.118}$ & $.250_{\pm.000}$ & $.000_{\pm.000}$ & $.167_{\pm.118}$ & $.250_{\pm.204}$ & $.167_{\pm.118}$ & $.083_{\pm.118}$ & $.167_{\pm.118}$ & $.000_{\pm.000}$ & $.333_{\pm.118}$ \\
+&    Reasoning   &  $ 20 $      & $.533_{\pm.062}$ & $.533_{\pm.085}$ & $.400_{\pm.000}$ & $.550_{\pm.000}$ & $.467_{\pm.024}$ & $.417_{\pm.103}$ & $.517_{\pm.094}$ & $.500_{\pm.000}$ & $.467_{\pm.024}$ & $.683_{\pm.024}$ & $.533_{\pm.024}$ & $.783_{\pm.047}$ \\
+&    Relations   &  $ 30 $    & $.500_{\pm.027}$ & $.422_{\pm.016}$ & $.467_{\pm.027}$ & $.433_{\pm.027}$ & $.478_{\pm.057}$ & $.556_{\pm.057}$ & $.567_{\pm.072}$ & $.711_{\pm.016}$ & $.344_{\pm.031}$ & $.511_{\pm.087}$ & $.500_{\pm.054}$ & $.600_{\pm.054}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Manna}\\ \emph{(6 players, 3 victims)}}}
+&   Win Rate  &   -   & $.556_{\pm.157}$ & $.333_{\pm.272}$ & $.111_{\pm.157}$ & $.444_{\pm.157}$ & $.333_{\pm.000}$ & $.111_{\pm.157}$ & $.111_{\pm.157}$ & $.556_{\pm.157}$ & $.556_{\pm.157}$ & $.000_{\pm.000}$ & $.222_{\pm.157}$ & $.556_{\pm.314}$ \\
+&    Objective   &   $ 24 $    & $.417_{\pm.059}$ & $.403_{\pm.052}$ & $.250_{\pm.068}$ & $.444_{\pm.020}$ & $.389_{\pm.079}$ & $.236_{\pm.098}$ & $.264_{\pm.109}$ & $.472_{\pm.052}$ & $.403_{\pm.020}$ & $.097_{\pm.020}$ & $.319_{\pm.052}$ & $.458_{\pm.034}$ \\
+&    Reasoning   &  $ 123 $      & $.577_{\pm.007}$ & $.607_{\pm.027}$ & $.604_{\pm.038}$ & $.656_{\pm.023}$ & $.553_{\pm.013}$ & $.537_{\pm.027}$ & $.602_{\pm.018}$ & $.618_{\pm.018}$ & $.485_{\pm.017}$ & $.539_{\pm.031}$ & $.542_{\pm.015}$ & $.640_{\pm.017}$ \\
+&    Relations   &  $ 88 $    & $.561_{\pm.048}$ & $.614_{\pm.009}$ & $.640_{\pm.011}$ & $.682_{\pm.019}$ & $.758_{\pm.030}$ & $.788_{\pm.019}$ & $.739_{\pm.009}$ & $.780_{\pm.014}$ & $.682_{\pm.025}$ & $.598_{\pm.014}$ & $.693_{\pm.019}$ & $.739_{\pm.009}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Eye of Blood}\\ \emph{(6 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 5 $    & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.067_{\pm.094}$ & $.000_{\pm.000}$ & $.200_{\pm.000}$ & $.000_{\pm.000}$ & $.467_{\pm.094}$ & $.200_{\pm.000}$ & $.867_{\pm.094}$ \\
+&    Reasoning   &  $ 25 $      & $.293_{\pm.050}$ & $.240_{\pm.033}$ & $.253_{\pm.050}$ & $.373_{\pm.038}$ & $.373_{\pm.050}$ & $.547_{\pm.019}$ & $.400_{\pm.065}$ & $.547_{\pm.019}$ & $.413_{\pm.019}$ & $.507_{\pm.038}$ & $.400_{\pm.086}$ & $.520_{\pm.033}$ \\
+&    Relations   &  $ 42 $    & $.373_{\pm.030}$ & $.437_{\pm.011}$ & $.429_{\pm.058}$ & $.500_{\pm.034}$ & $.802_{\pm.049}$ & $.659_{\pm.011}$ & $.556_{\pm.022}$ & $.659_{\pm.011}$ & $.532_{\pm.062}$ & $.500_{\pm.000}$ & $.516_{\pm.040}$ & $.627_{\pm.030}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Riverside Inn}\\ \emph{(4 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.667_{\pm.471}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $1.000_{\pm.000}$ \\
+&    Objective   &   $ 3 $    & $.000_{\pm.000}$ & $.556_{\pm.157}$ & $.222_{\pm.157}$ & $.333_{\pm.272}$ & $.000_{\pm.000}$ & $.333_{\pm.000}$ & $.111_{\pm.157}$ & $1.000_{\pm.000}$ & $.444_{\pm.157}$ & $.000_{\pm.000}$ & $1.000_{\pm.000}$ & $.889_{\pm.157}$ \\
+&    Reasoning   &  $ 18 $      & $.574_{\pm.069}$ & $.667_{\pm.000}$ & $.630_{\pm.026}$ & $.778_{\pm.045}$ & $.648_{\pm.026}$ & $.759_{\pm.026}$ & $.685_{\pm.026}$ & $.815_{\pm.026}$ & $.667_{\pm.000}$ & $.611_{\pm.079}$ & $.722_{\pm.079}$ & $.648_{\pm.026}$ \\
+&    Relations   &  $ 18 $    & $.611_{\pm.045}$ & $.481_{\pm.026}$ & $.611_{\pm.045}$ & $.593_{\pm.094}$ & $.778_{\pm.045}$ & $.741_{\pm.069}$ & $.741_{\pm.069}$ & $.815_{\pm.052}$ & $.556_{\pm.079}$ & $.722_{\pm.045}$ & $.667_{\pm.045}$ & $.759_{\pm.026}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[c]{\emph{Endless Journey}\\ \emph{(4 players, 1 victim)}}}
+&   Win Rate  &   -   & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ & $.333_{\pm.471}$ & $1.000_{\pm.000}$ & $.333_{\pm.471}$ & $.000_{\pm.000}$ & $.000_{\pm.000}$ \\
+&    Objective   &   $ 3 $    & $.111_{\pm.157}$ & $.000_{\pm.000}$ & $.111_{\pm.157}$ & $.444_{\pm.157}$ & $.222_{\pm.157}$ & $.222_{\pm.157}$ & $.333_{\pm.000}$ & $.444_{\pm.157}$ & $.889_{\pm.157}$ & $.444_{\pm.157}$ & $.333_{\pm.000}$ & $.111_{\pm.157}$ \\
+&    Reasoning   &  $ 15 $      & $.378_{\pm.063}$ & $.422_{\pm.031}$ & $.444_{\pm.031}$ & $.422_{\pm.031}$ & $.289_{\pm.063}$ & $.378_{\pm.031}$ & $.311_{\pm.031}$ & $.267_{\pm.094}$ & $.378_{\pm.063}$ & $.400_{\pm.000}$ & $.289_{\pm.031}$ & $.400_{\pm.109}$ \\
+&    Relations   &  $ 24 $    & $.611_{\pm.020}$ & $.653_{\pm.020}$ & $.639_{\pm.071}$ & $.708_{\pm.090}$ & $.736_{\pm.020}$ & $.833_{\pm.034}$ & $.917_{\pm.034}$ & $.764_{\pm.052}$ & $.528_{\pm.039}$ & $.417_{\pm.090}$ & $.500_{\pm.059}$ & $.639_{\pm.020}$ \\
+\midrule
+\multirow{5}{*}{\shortstack[c]{Overall}}
+&   Win Rate  &  -   & $.190_{\pm.088}$ & $.162_{\pm.027}$ & $.105_{\pm.067}$ & $\textbf{.343}_{\pm.047}$ & $.124_{\pm.059}$ & $.108_{\pm.037}$ & $.133_{\pm.059}$ & $\textbf{.324}_{\pm.049}$ & $.248_{\pm.036}$ & $.219_{\pm.013}$ & $.171_{\pm.023}$ & $\textbf{.371}_{\pm.047}$ \\
+&     Objective  &  $  117  $  & $.250_{\pm.040}$ & $.216_{\pm.016}$ & $.205_{\pm.020}$ & $\textbf{.358}_{\pm.032}$ & $.205_{\pm.044}$ & $.167_{\pm.029}$ & $.212_{\pm.044}$ & $\textbf{.358}_{\pm.035}$ & $.252_{\pm.026}$ & $.284_{\pm.000}$ & $.233_{\pm.021}$ & $\textbf{.364}_{\pm.012}$ \\
+&     Reasoning  &  $  800  $   & $.490_{\pm.013}$ & $.486_{\pm.016}$ & $.484_{\pm.020}$ & $\textbf{.576}_{\pm.016}$ & $.483_{\pm.005}$ & $.508_{\pm.017}$ & $.496_{\pm.009}$ & $\textbf{.554}_{\pm.010}$ & $.494_{\pm.009}$ & $.511_{\pm.017}$ & $.506_{\pm.013}$ & $\textbf{.574}_{\pm.007}$ \\
+&     Relations   &   $  565  $  & $.609_{\pm.006}$ & $.561_{\pm.005}$ & $.622_{\pm.007}$ & $\textbf{.649}_{\pm.005}$ & $.732_{\pm.015}$ & $.730_{\pm.008}$ & $.715_{\pm.008}$ & $\textbf{.761}_{\pm.008}$ & $.586_{\pm.010}$ & $.570_{\pm.009}$ & $.600_{\pm.011}$ & $\textbf{.696}_{\pm.010}$ \\
+&     Overall    &  $  1482  $  & $.474_{\pm.015}$ & $.454_{\pm.013}$ & $.465_{\pm.016}$ & $\textbf{.553}_{\pm.015}$ & $.491_{\pm.014}$ & $.496_{\pm.017}$ & $.495_{\pm.015}$ & $\textbf{.567}_{\pm.014}$ & $.471_{\pm.012}$ & $.483_{\pm.012}$ & $.478_{\pm.014}$ & $\textbf{.564}_{\pm.008}$ \\
+\bottomrule
+
+
+
+
+\end{tabular}}
+\caption{Results of Agent-vs-Agent Evaluation. 
+% An ``\textasteriskcentered'' indicates statistical significance under the two-sample t-test with a significance level of $\alpha = 0.05$, comparing it with the second-best model. 
+}
+\label{tab:main-results-short}
+\end{table*}
+%An ``\textasteriskcentered'' indicates statistical significance under the two-sample t-test with a significance level of $\alpha = 0.05$, comparing it with the second-best model. The score of the best-performing model on each task is \textbf{bolded}.
+
+
+\subsection{Experimental Setup}
+%\paragraph{Base Models}
+We conducted experiments with GPT-4o mini (gpt-4o-mini-2024-07-18), Qwen2.5-32B-Instruct, Qwen2.5-72B-Instruct~\citep{yang2024qwen2technicalreport} for conversation, and the GPT Embedding Model (text-embedding-3-small) for memory retrieval.
+%We conducted experiments with GPT-3.5 for conversation and the GPT Embedding Model for memory retrieval via the Azure API \footnote{https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models}, using gpt-35-turbo-16k 0613 and text-embedding-ada-002. 
+To minimise randomness, we conducted the evaluation experiments 3 times and reported the average and standard deviation.
+In this paper, we focus specifically on the strategy for the good camp. The murderer agent's questioning strategy closely mirrors that of other agents, with an added prompt explicitly instructing it to act as if it is not the murderer while questioning others.
+
+
+% The detailed introduction to the experiment settings is in Appendix \ref{appendix:implement details}.
+
+\subsection{Evaluation Metrics}
+For evaluation, we adopt the following metrics:%, which are applied across both Agent-vs-Agent and Human-vs-Agent experimental settings:
+
+\paragraph{Win Rate:} Every player, including the murderer, can vote, and the player with the majority number of votes ($\geq 50\%$) is eliminated. Murderers always vote for others instead of themselves. If the true murderer is voted out, the game is considered a victory for the identifying players.
+\paragraph{Question Accuracy:} We report agents’ accuracy on three question types: Objective, Reasoning, and Relations, along with an Overall score that aggregates performance across all types. This metric is used in both Agent-vs-Agent and Human-vs-Agent evaluations to measure agents' ability to answer inferential questions correctly.
+
+
+\subsection{Baselines}
+For baselines, we compare our approach with other multi-agent algorithms designed for multiplayer deduction games.  Although some methods were not designed for MMGs, they are the most relevant and adaptable frameworks in this relatively new area of LLM-based multi-agent games. 
+% We adapted their methodology to MMGs for a fair comparison, with implementation details in Appendix~\ref{appendix:Compare Model}. 
+
+(1) \emph{Werewolf} \citep{werewolf-xu2023} is another multi-agent game, where players identify werewolves through group discussion. Questions are chosen from a role-specific predefined list to facilitate game progression, alongside questions generated based on the current scenario. We adapt its pre-set game instructions and role-specific information to MMGs settings.
+(2) \emph{Objective-Guided Chain of Thought} (O-CoT) \citep{generative-agent-park2023, narrativeplay-zhao2024}. Agents think, reflect, and choose who and what to ask based on their objectives. We use the framework from previous works, only replacing the agents' objectives with those set in MMGs.
+(3) \emph{ThinkThrice} \citep{murdergame-wu2024}. Designed for MMGs, agents craft questions from retrieved memory and the current scenario. 
+(4) \emph{Personal Perspective} (PP). For a more comprehensive comparison, we also assess the performance of agents who do not actively participate in the game but make their final decisions only based on their script.
+(5) \emph{Omniscient Perspective} (OP). Agents do not actively participate but make their final decisions based on all agents' scripts. 
+
+
+
+To account for the zero-sum nature of MMGs, where it would be hard to tell if agents can identify the murderer due to their good performance or the poor performance of their competitor, we fix the murderer's framework in all experiments (including baselines and \agentname). %This allows us to fairly compare the performance of the side trying to find the murderer, who faces the same level of opposition from the murderer's side. 
+The implementation details, model comparison, information on sensors, method to calculate the Overall, and prompts are provided in Appendix \ref{appendix:Implementation} and Git link provided previously.
+%Additionally, we assess the performance of agents that do not actively participate in the game but have direct access to either their own script (Personal Perspective) or the scripts of all agents (Omniscient Perspective). 
+%However, the efficiency of exploration with the questioning strategies is low, as evidenced by their performance, which falls significantly short of Omniscient Perspective. In contrast, our method leverages sensor data to identify the optimal domain to question and guide the generation of questions. The detailed comparison is in Appendix \ref{appendix:Compare Model}.
+%For multi-agent algorithms designed for multiplayer deduction games, current LLM-based methods combine the following strategies:
+
+
+
+
+
+
+\subsection{Agent-vs-Agent Evaluation}
+
+\begin{figure*}[th!]
+    \centering
+    \includegraphics[width=\linewidth]{evaluation_scores_hd.png}
+    \caption{Comparison of the performance of agents with other multi-agent algorithms designed for multiplayer deduction games. The Personal Perspective (PP) baseline represents the starting point for searching, where agents rely solely on their own knowledge. The Omniscient Perspective (OP) measures performance when agents have full access to all other agents’ scripts, representing the ideal search endpoint.  %PP and OP stand for Personal Perspective and Omniscient Perspective, respectively, representing the performance of agents when they have access to either only their own script or the scripts of all agents, without interacting with other agents.
+    }
+    \label{fig:performance}
+\end{figure*}
+In this section, we evaluate agent performance in an Agent-vs-Agent setting against competitive baselines.
+Figure~\ref{fig:performance} shows the averaged results across 25 games of varying complexity (Table~\ref{tab:main-results-short}).
+\agentname\ consistently surpasses all baselines on every evaluation dimension, demonstrating stronger search-space understanding through inter-agent interactions.
+It performs especially well on Objective Questions.
+In the OP setting, agents access all scripts without interaction. It generally achieves the best scores and serves as the ideal \emph{“search”} endpoint.
+However, its effectiveness is constrained by the deductive ability of the base model, reflecting the upper bound of its \emph{approximate} reasoning capacity.
+This highlights \agentname’s ability to refine information and dynamically narrow the search domain toward the target objective.
+Since PP and OP involve no active gameplay, we regard them as the \emph{starting} and \emph{ending} points of the search process.
+
+The results show that \agentname\ surpasses all baselines in reasoning and relations, reflecting stronger search ability. Other agents’ lower scores on objective questions indicate their struggle to use gathered information effectively, underscoring the need for both information collection and efficient application to achieve goals.
+%\textcolor{magenta}{Our findings reveal a significant discrepancy between the win rate and the objective metric (the average of non-murderer players correctly identifying the murderer) for agents, with OP exhibiting a small difference and PP showing the largest difference. The case analysis unveils that in OP games, agents make similar decisions, resulting in voting outcomes that are either mostly correct or mostly wrong, leading to consistency between individual and collective voting results. Conversely, in PP games, agents base their decisions on their individual scripts, leading to independent actions and difficulty in reaching a consensus to vote out the murderer. The performance of the agents falls between that of OP and PP, with vote distributions more dispersed than OP but more concentrated than PP. O-CoT suffered from unfortunate circumstances because of dispersed votes (often missed by one vote). This resulted in O-CoT being on the verge of victory in many instances but ultimately yielding poor overall results.(all need to revise )}
+%Despite this limitation, OP still scores significantly higher than PP. In addition, OP also serves as an indicator of the complexity of the script.
+%We also evaluate the performance of our framework on English scripts and open-source LLMs in Appendix \ref{appendix:Result}. 
+% Detailed dialogue history and evaluation records are in the Git link provided previously. 
+%We also conducted experiments on a subset of scripts translated into English, and reported the performance in Appendix~\ref{appendix:English dataset}. The detailed dialog history and evaluation records are available in the link mentioned earlier.
+
+\subsection{Agent-vs-Human Evaluation}
+%\textcolor{red}{To Do: Add comparison examples of response from our agent and baselines - to show they "often resulted in repetitive and meaningless conversations" }
+
+In the Agent-vs-Human Evaluation, we identified significant limitations of traditional evaluation methods used in agent for games, which were primarily designed for Agent-vs-Agent Evaluation and focused solely on achieving victory. While effective in assessing agents’ strategic and reasoning abilities, these methods fall short when considering human players as the end-users of the system. For instance, previous approaches often resulted in repetitive and meaningless conversations, which human players found unengaging and boring. 
+% To illustrate these limitations, we provide specific examples of dialogues between agents and human players in Appendix~\ref{agent-vs-human-examples}. 
+To illustrate these limitations more clearly, we provide specific examples in Figure~\ref{agent-vs-human-examples}, carefully drawn from real dialogues that occurred during games involving human participants.
+
+
+% These examples highlight how traditional evaluation methods can lead to interactions that lack depth, variability, and emotional engagement, thereby underscoring the necessity for a more player-centric evaluation approach.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\linewidth]{player-agent-interaction-examples.pdf}
+    \caption{\textbf{Comparison of Dialogue Strategies.} \agentname \ significantly enhances story progression by eliciting key clues (clothing, movement, direction), guiding the investigation. It demonstrates superior questioning by targeting specific details, leading to richer responses. In contrast, \textbf{Werewolf} provides minimal advancement, \textbf{ThinkThrice} adds vague auditory clues, and \textbf{O-CoT} being overly honest leads to revealing things that should be kept secret. Overall, \agentname \ outperforms others by  designing dialogue for better narrative engagement.}
+    \label{agent-vs-human-examples}
+\end{figure*}
+
+To address this, we extended our evaluation by incorporating a player-centric perspective. In addition to the performance metrics used in Agent-vs-Agent Evaluation, we distributed a survey to human participants to capture their gameplay experience and satisfaction levels. This allowed us to assess \agentname's suitability not only as a strategic agent but also as a companion for human players in interactive settings. The metrics include:
+
+
+\noindent \textbf{Story Advancement:} Measures the agent’s effectiveness in gathering relevant information and advancing the game’s plot in a meaningful way. Higher scores indicate that the interactions were productive and kept the game engaging.
+
+
+ \noindent \textbf{Question Quality:} Evaluates the relevance and depth of the questions posed by the agent. This metric ensures that the questions contribute to the narrative and help uncover critical information, avoiding redundancy or triviality.
+
+ 
+\noindent \textbf{Response Quality:} Assesses the accuracy and informativeness of the agent’s responses. Higher scores indicate that the agent provided clear and valuable information to the human players.
+
+
+\noindent \textbf{Response Speed:} Represents how quickly the agent interacts, ensuring timely response for a smooth and engaging gameplay experience.
+
+
+\noindent \textbf{Role Immersion:} Assesses how well the agent embodies its character’s personality, emotions, and background to create a believable experience.
+
+\begin{table}[h]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Evaluation} & \textbf{Werewolf} & \textbf{O-CoT} & \textbf{ThinkThrice} & \textbf{\agentname \ } \\
+\midrule
+Win Rate  & $.111_{\pm.157}$ & $.333_{\pm.132}$ & $.333_{\pm.048}$ & \bm{$.667_{\pm.085}$} \\
+Objective & $.222_{\pm.091}$ & $.333_{\pm.045}$ & $.296_{\pm.052}$ &\bm{ $.556_{\pm.091}$} \\
+Reasoning & $.678_{\pm.028}$ & $.644_{\pm.028}$ & $.684_{\pm.008}$ & \bm{$.723_{\pm.035}$ }\\
+Relations & $.745_{\pm.028}$ & $.797_{\pm.040}$ & $.745_{\pm.028}$ &\bm{ $.843_{\pm.042}$} \\
+Overall   & $.608_{\pm.006}$ & $.619_{\pm.023}$ & $.625_{\pm.009}$ & \bm{$.717_{\pm.038}$ }\\
+\bottomrule
+\end{tabular}}
+\caption{Performance comparison of different algorithms against human players.}
+\label{tab:human-results}
+\end{table}
+
+\begin{figure}[h!]
+% \vspace{-15pt}  % ← 减少图片上方空白
+    \centering
+    \includegraphics[width=0.8\linewidth]{academic_radar_chart_partial_fill.png}
+    \caption{Results of Agent-vs-Human Evaluation using
+Human-Centric metrics. The detailed data can be found in Table~\ref{tab:human-survey}.}
+    \label{fig:human_eva_radar}
+% \vspace{-10pt}  % ← 减少图片下方空白
+\end{figure}
+
+All scores are based on discrete 1-5 scales, where higher scores are better. Details about scoring criteria can be found in Appendix~\ref{human-setup}. 
+
+
+
+
+
+% \paragraph{Recruitment of Players} Since the same player would know the killer's identity if they tried different models, we recruited four players to act as the murderer, each playing through three scripts (Sin, Deadly Fountain, Riverside Inn) across four methods, totalling 49 hours of gameplay. To ensure fairness, the human players were given the same information and rules as the agents, maintaining consistent conditions across both evaluation scenarios.
+
+% \paragraph{Gameplay Conditions} Each human player assumed the role of one character in the game, while the other characters were controlled by \agentname \ -powered agents. Both the human players and the agents shared the same objectives: to achieve victory in the game by fulfilling their individual objectives while collaboratively uncovering the murderer. This setup allowed for a direct comparison between human-agent and agent-agent interactions, providing insights into \agentname \ 's ability to adapt and perform in mixed environments.
+
+As shown in Table~\ref{tab:human-results} (results against human players) and Figure~\ref{fig:human_eva_radar} (Human-Centric metrics), \agentname\ not only clearly surpassed the baseline models in strategic and reasoning-oriented evaluation but also demonstrated superior performance in key human-centric dimensions. These results strongly indicate that \agentname\ effectively balances tactical prowess with narrative engagement, delivering more satisfying and immersive gameplay experiences for human participants.
+
+
+
+
+
+\subsection{Efficiency and Cost Analysis}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{costs_length_comparison_hd_4.png}
+    \caption{ Comparison of time (hours) and costs (\$) for calling OpenAI API across multi-agent algorithms in MMG settings. %Costs are reported for one complete gameplay and one evaluation process for each script. 
+    }
+    \label{fig:cost}
+\end{figure}
+
+As shown in Figure~\ref{fig:cost}, we delve into the efficiency and cost analysis across various methodologies for agent interaction in MMGs. % (detailed in Table~\ref{tab:cost-results}). 
+The costs are presented in actual monetary values (US Dollars) associated with the use of the Azure API service, providing a direct and transparent measure of the computational expense.\footnote{Billing method details are available on the website \url{https://platform.openai.com/docs/pricing}}
+
+
+%The costs are divided into Gameplay and Evaluation phases. %During Gameplay, agents actively participate in the game, generating actions and responses.
+% Notably, PP and OP methodologies do not incur costs during the Gameplay phase, as they were tested in a direct, non-interactive manner. 
+Werewolf runs efficiently due to its use of preset instructions, while O-CoT is the most costly, requiring step-by-step reasoning. \agentname\ stands out for its cost-efficiency and strong performance. Its pruning strategy reduces unnecessary API calls by focusing on the most suspicious characters, lowering both time and cost. This efficiency holds across all scripts. %\agentname \  stands out for its cost-efficiency and performance. By employing the Action Space Refinement strategy, \agentname \  minimises unnecessary API calls, concentrating its investigative efforts on the most suspicious characters. This focus significantly reduces the computational resources required, thereby lowering the overall cost of operations. This strategic optimisation is evident across all scripts, with \agentname \  consistently registering lower costs in comparison to its counterparts during the Gameplay phase. The trend in time efficiency mirrors that of the monetary cost, with similar patterns observed across the methodologies.
+% In the Evaluation phase, the performance of these agents is assessed based on the WellPlay Dataset. Evaluation costs are similar across all methods due to a shared evaluation strategy, with variations in PP and OP costs arising from their differing levels of script access. 
+
+
+
+\subsection{Ablation Studies} \label{ablation study}
+
+As shown in Table~\ref{tab:asymmetric_incompatible_res}, we can observe that the two main modules ``Search via state matching'' and ``Approximate with pruner'' in our algorithm both reduced the cost and improved the performance as expected. \agentname \  equipped with both modules gives the best performance.
+
+
+
+
+\begin{table} [h]
+    \centering
+     \resizebox{\columnwidth}{!}{
+    \begin{tabular}{c c c c}
+    \toprule
+
+    & Overall Score & Gameplay Costs (\$) & Gameplay Times (min)\\
+    \midrule
+
+    PLAYER* \  & 0.452  &  3.830   &  73.87  \\
+
+    w/o Pruner & 0.435  &  6.062   & 124.11 \\
+        w/o Sensor &0.413  &  3.150    &74.57 \\
+    w/o RAG & 0.392   &4.268    & 83.25  \\
+    \bottomrule
+    \end{tabular}
+    }
+    \caption{Ablation study of removing the Pruner and Sensor on performance, gameplay costs, and times.}
+    \label{tab:asymmetric_incompatible_res}
+    \vspace{-1em}
+\end{table}
+
+
+
+
+\paragraph{Sensor Selection}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{box.png}
+    \caption{Compare the number of sensors, scores, and costs. The chart displays the distribution of scores across different sensor combinations using box plots, with the red line representing the corresponding costs and the shaded area indicating variability.
+}
+    \label{fig:sensor_nunber}
+\end{figure}
+
+In practice, sensors may exhibit non-linear relationships, which necessitates careful evaluation to avoid redundancy. So we assess the unique contributions of each new sensor, ensuring that every selected sensor introduces meaningful and distinct information. For MMGs, we initialise 5 sensors with domain knowledge: 
+\emph{Emotion} (an agent’s disposition toward another character, reflecting their willingness to help or uncover their issues), \emph{Motivation} (whether the character has a potential motive from the agent’s perspective), \emph{Opportunity Assessment} (whether the character had the chance to commit the crime), \emph{Evidence} (whether there is direct evidence linking the character to the crime scene), and \emph{Background} (whether there is a history of conflict, rivalry, or enmity with others).
+%\emph{Emotion}: This sensor assesses an agent’s disposition towards another character, reflecting one's willingness to assist the given individual or their intent to uncover as many of their issues as possible. \emph{Motivation}: This sensor evaluates from one's perspective whether an individual possesses a motive to be the perpetrator.  \emph{Opportunity Assessment}: This sensor objectively determinies whether a character had the opportunity to commit the crime. \emph{Evidence}: This sensor evaluates whether there is evidence that directly links the mentioned character to the crime scene. \emph{Background}: This sensor evaluates whether there is any history of conflict, rivalry, or enmity between the mentioned character and the rests.
+As shown in Figure~\ref{fig:sensor_nunber}, we evaluate the performance gain provided by each sensor. The benefits diminish as additional sensors contribute less new information, while the negative impact from longer input sequences grows. Moreover, adding more sensors increases computational costs. To balance sensor effectiveness with task complexity, we selected three sensors. The final combination, consisting of Emotion, Motivation, and Opportunity Assessment, achieved the best performance in our experiments. The experiments were conducted with different sensor combinations; for instance, when using two sensors, $\binom{5}{2}$ runs were performed to cover all possible pairs.
+
+
+\paragraph{Optimal Number of Rounds and \agentname \  plannings}
+We compared agents' behavior across different numbers of rounds and with varying numbers of questions agents can ask per round, as shown in Figure~\ref{fig:ablation-studies}.
+Performance peaks around round 3, after which it shows variability, with some rounds experiencing slight declines or plateauing in scores despite more rounds or questions. This indicates that after a rapid initial learning or adaptation phase, where agents effectively use additional questions to enhance their understanding and strategies, the value of IGed from conversations tends to converge. These results also provide empirical support for the assumption made in our methodology that the more inquiries we pose to an agent, the expected reward associated with questioning the same agent decreases.
+For the main results we report, we use the original setting for the number of rounds in MMG, which is 3, and based on the outcomes of the ablation studies, we chose the most effective number of questions to ask per round, which is $1$.
+
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{agent-ablation.pdf}
+    \caption{Comparison of agents' behaviour across different numbers of rounds, where each agent can ask a specific number of questions (denoted as $m$).}
+    \label{fig:ablation-studies}
+\end{figure}
+
+
+
+% As shown in Table~\ref{tab:asymmetric_incompatible_res}, we can observe that the two main modules ``Search with Sensors" and ``Approximate with Pruner" in our algorithm both reduced the cost and improved the performance as expected. \agentname \  equipped with both modules gives the best performance.
+
+
+
+
+% \begin{table} [h]
+%     \centering
+%      \resizebox{\columnwidth}{!}{
+%     \begin{tabular}{c c c c}
+%     \toprule
+
+%     & Score & Gameplay Costs (\$) & Gameplay Times (h)\\
+%     \midrule
+
+%     \agentname \  & 0.407  &  17.861    &  5.740  \\
+
+%     w/o Pruner & 0.396  &  28.731    & 9.932 \\
+%         w/o Sensor &0.379  &  15.057    & 4.457 \\
+%     w/o Sensor \& Pruner & 0.357   &19.144   & 6.577  \\
+%     \bottomrule
+%     \end{tabular}
+%     }
+%     \caption{Ablation study of removing the Pruner and Sensor on performance, gameplay costs, and times.}
+%     \label{tab:asymmetric_incompatible_res}
+%     \vspace{-1em}
+% \end{table}
+
+% \paragraph{Sensor Selection}
+
+% \begin{figure}[h!]
+%     \centering
+%     \includegraphics[width=\linewidth]{scores_and_costs_comparison_hd.png}
+%     \caption{Compare the number of sensors, score, and cost. The chart displays the range of scores for different sensor combinations, with the \textit{I}-shaped markers representing the score range and the \textbf{·} indicating the average score.
+% }
+%     \label{fig:sensor_nunber}
+% \end{figure}
+
+% In practice, sensors may exhibit non-linear relationships, which necessitates careful evaluation to avoid redundancy. So we assess the unique contributions of each new sensor, ensuring that every selected sensor introduces meaningful and distinct information. For MMGs, we initialise 5 sensors with domain knowledge: \emph{Emotion}: This sensor assesses an agent’s disposition towards another character, reflecting one's willingness to assist the given individual or their intent to uncover as many of their issues as possible. \emph{Motivation}: This sensor evaluates from one's perspective whether an individual possesses a motive to be the perpetrator. 
+% \emph{Opportunity Assessment}: This sensor objectively determinies whether a character had the opportunity to commit the crime. 
+% \emph{Evidence}: This sensor evaluates whether there is evidence that directly links the mentioned character to the crime scene.
+% \emph{Background}: This sensor evaluates whether there is any history of conflict, rivalry, or enmity between the mentioned character and the rests.
+
+
+% As shown in Figure~\ref{fig:sensor_nunber}, we evaluate the performance gain provided by each sensor. The benefits diminish as additional sensors contribute less new information, while the negative impact from longer input sequences grows. Moreover, adding more sensors increases computational costs. To balance sensor effectiveness with task complexity, we selected three sensors. The final combination—Emotion, Motivation, and Opportunity Assessment—offered the best performance in our experiments. The experiment was run with different combinations of sensors. For example, we ran the experiment $\binom{5}{2}$ times to cover all possible combinations of sensors when the number of sensors is $2$.
+
+
+% \paragraph{Optimal Number of Rounds and Questions}
+% We compared agents' behavior across different numbers of rounds and with varying numbers of questions agents can ask per round, as shown in Figure~\ref{fig:ablation-studies}.
+% Performance peaks around round 3, after which it shows variability, with some rounds experiencing slight declines or plateauing in scores despite more rounds or questions. This indicates that after a rapid initial learning or adaptation phase, where agents effectively use additional questions to enhance their understanding and strategies, the value of IGed from conversations tends to converge. These results also provide empirical support for the assumption made in our methodology that the more inquiries we pose to an agent, the expected reward associated with questioning the same agent decreases. For the main results we reported, we use the original setting for number of rounds in MMG, which is 3, and based on the outcomes of the ablation studies, we chose the most effective number of questions to ask each round, which is $1$ question.
+
+
+
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\linewidth]{agent-ablation.pdf}
+%     \caption{Comparison of agents' behaviour across different numbers of rounds, where each agent can ask a specific number of questions (denoted as $m$).}
+%     \label{fig:ablation-studies}
+% \end{figure}
+
+
+
+
+\subsection{RL Baseline: DPO vs.\ \textsc{PLAYER*}}
+
+\textbf{Motivation.}
+We aim to evaluate whether RL-based methods can enhance the strategic reasoning and deduction abilities of LLM agents in multi-agent murder mystery games. Ideally, on-policy RL approaches such as PPO or GRPO could optimize long-term planning and social deduction by directly maximizing the information gain or reducing suspect entropy. However, in MMGs, a single rollout spans the full game and takes hours to complete, while the design of dense and reliable reward functions for social reasoning remains challenging and often subjective. These practical constraints make classic RL algorithms prohibitively expensive and difficult to tune in multi-agent environments.
+
+\textbf{DPO Setup.}
+To circumvent these limitations, we instead adopt Direct Preference Optimization (DPO) as a scalable, preference-based RL baseline. We hold out five scripts for testing, while the remaining ones are used for DPO training. For each script, we conduct 5 independent runs using Qwen2.5-32B-Instruct, saving all dialogue histories and prompts. Winning trajectories are used to construct a positive pool, while unsuccessful ones form a negative pool. For both questioning and answering turns, we generate (prompt, response) pairs; negatives are sampled from the negative pool to form preference pairs. In total, we construct 7{,}140 preference samples for DPO training, applying Low-Rank Adaptation on Qwen2.5-32B-Instruct.
+
+
+\begin{table}[t]
+\resizebox{\linewidth}{!}{
+\centering
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{Win Rate} & \textbf{Objective} & \textbf{Reasoning} & \textbf{Relations} & \textbf{Overall} \\
+\midrule
+PLAYER* & \textbf{.600} & \textbf{.526} & \textbf{.626} & \textbf{.725} & \textbf{.638} \\
+DPO             &      .540      &      .474      &      .570      &      .627      &      .570  \\
+\bottomrule
+\end{tabular}}
+\caption{Comparison of \textsc{PLAYER*} and preference-based RL (DPO) baselines on Qwen2.5-32B-Instruct.}
+\label{tab:rl_dpo}
+\end{table}
+
+
+
+\textbf{Analysis.}
+As shown in Table~\ref{tab:rl_dpo}, DPO underperforms our \textsc{PLAYER*} method across all metrics. The key reason is that DPO only optimizes local, turn-level preferences, while successful social deduction in MMGs fundamentally relies on planning over multiple turns to reduce the suspect set. Since the real value of a question often emerges several turns later, preference-based updates may fail to reinforce strategies that are effective in the long run. 
+% Furthermore, negatives sampled from failed runs are often uninformative, limiting the agent’s ability to learn robust deduction strategies. 
+We believe that a more sophisticated RL approach, such as incorporating process-level supervision and hard negative mining, could further improve performance, but such a design is non-trivial and we leave it for future work. In contrast, our method integrates information gain and planning objectives into the agent’s search process, enabling efficient, targeted deduction without costly on-policy training or manual rewards.
+
+
+% As shown in Table~\ref{tab:rl_dpo}, the DPO-based agent consistently underperforms our \textsc{PLAYER*} method across all evaluation metrics (e.g., Overall $0.570$ vs.\ $0.638$). We attribute this gap to two main reasons. First, DPO optimizes local, turn-level preferences, whereas successful social deduction in MMGs requires planning and reasoning over long horizons—specifically, actions that strategically reduce suspect-set entropy through multi-turn information gathering. Local preferences may fail to propagate credit to globally optimal deduction strategies. Second, using winning dialogues as positives and failed dialogues as negatives can introduce bias: negatives may not always be meaningful alternatives, leading to weak or uninformative learning signals.
+
+% Overall, classic RL algorithms such as PPO and GRPO are ill-suited for this task due to the high cost of long-horizon rollouts and the difficulty of crafting dense, interpretable reward signals for complex social reasoning. In contrast, our approach explicitly incorporates information gain and planning objectives into the agent's search and questioning process, enabling efficient, targeted deduction and rapid narrowing of the suspect set—without the need for expensive on-policy training or manual reward shaping.
+
+
+\subsection{Evaluation on a Real‐World Bargain Negotiation Dataset}
+\label{sec:bargain}
+
+\paragraph{Dataset.}
+To verify that our framework generalises beyond synthetic settings, we evaluate all methods on the \textsc{CraigslistBargains} corpus\cite{he2018decouplingstrategygenerationnegotiation,chatterjee2024agreemateteachingllmshaggle}, which contains real negotiation dialogues collected from Craigslist across multiple product categories. In each dialogue, a \textsc{Buyer} and a \textsc{Seller} bargain over the price of an item. Both parties have access to a public product description, but their true reservation prices remain hidden from each other. Throughout the negotiation, agents must infer the opponent’s reservation price solely from the dialogue while maximising their own payoff. Each conversation concludes when both parties reach an agreement or after ten turns.
+
+\paragraph{Compared Methods.}
+We evaluate four agents in the \textsc{Bargain} setting.
+(1) \emph{Werewolf} \citep{werewolf-xu2023}: 
+at every turn the buyer first generates a \textit{reflection} prompt that analyses the dialogue history, the product description, and the hidden reservation price, then uses this reflection to craft a concise counter‑offer or follow‑up question.  
+(2) \emph{Objective‑Guided Chain of Thought} (O‑CoT) \citep{generative-agent-park2023, narrativeplay-zhao2024}:  
+the buyer self‑evaluates its distance to the target price and, conditioned on that status, produces an assertive, flexible, or closing utterance.  
+(3) \emph{ThinkThrice} \citep{murdergame-wu2024}:  
+the agent runs a two‑step loop: first reasoning about price gaps, seller weaknesses, and next moves, then emitting an offer or probe that directly implements the plan.  
+(4) \textbf{PLAYER*} (ours):
+three task-specific \textsc{sensors} (\textit{Price Gap}, \textit{Spec Match}, \textit{Seller Flexibility}) extract key negotiation cues, whose summaries are fed to a \textsc{pruner} that identifies weak strategies, suggests promising moves, and guides the buyer’s next utterance. For fair comparison, all agents share identical seller prompts. Detailed prompt and sensor templates are provided in the supplementary material.
+
+
+
+\paragraph{Metrics.}
+We report four evaluation metrics.  
+\textbf{Deal~Closed}~($\uparrow$) is the fraction of negotiations that reach an agreement within ten turns.  
+\textbf{Discount~Rate}~($\uparrow$) is a normalised buyer utility that rewards larger price cuts while remaining bounded in \([0,1]\):
+\[
+\mathrm{Discount\ Rate}
+=\operatorname{clip}\!\Bigl(
+\frac{p_{\mathrm{list}}-p_{\mathrm{deal}}}
+     {p_{\mathrm{list}}-p_{\mathrm{target}}},\,0,\,1
+\Bigr),
+\]
+where \(p_{\mathrm{list}}\) is the seller’s initial listing price, \(p_{\mathrm{deal}}\) the final deal price, and \(p_{\mathrm{target}}\) the buyer’s hidden target price (a perfect deal at the target gives~1, paying the full listing price gives~0).  
+\textbf{Target~Achieved}~($\uparrow$) is the proportion of dialogues whose final price does not exceed \(p_{\mathrm{target}}\).  
+\textbf{Bargain~Turns}~($\downarrow$) is the average number of turns required to reach agreement.
+
+
+\begin{table}[!htbp]
+\centering
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{ccccc}
+\toprule[1pt]
+Method & Deal Closed & Discount Rate & Target Achieved & Bargain Turns \\
+\hline
+\multicolumn{5}{c}{\textbf{GPT-4o mini}} \\
+\hline
+Werewolf    & $0.890$ & $0.575$ & $0.010$ & $4.870$ \\
+O-CoT       & $0.890$ & $0.622$ & $0.050$ & $5.270$ \\
+ThinkThrice & $0.850$ & $0.566$ & $0.000$ & $4.920$ \\
+\textbf{PLAYER*}     & $\bm{0.930}$ & $\bm{0.736}$ & $\bm{0.120}$ & $\bm{4.200}$ \\
+\hline
+\multicolumn{5}{c}{\textbf{Qwen2.5-32B-Ins}} \\
+\hline
+Werewolf     & $0.990$ & $0.699$ & $0.080$ & $3.820$ \\
+O-CoT        & $1.000$ & $0.766$ & $0.040$ & $3.850$ \\
+ThinkThrice  & $0.960$ & $0.638$ & $0.030$ & $4.310$ \\
+\textbf{PLAYER*}      & $\bm{1.000}$ & $\bm{0.831}$ & $\bm{0.270}$ & $\bm{3.760}$ \\
+\hline
+\multicolumn{5}{c}{\textbf{Qwen2.5-72B-Ins}} \\
+\hline
+Werewolf      & $0.990$ & $0.702$ & $0.040$ & $3.570$ \\
+O-CoT          & $0.950$ & $0.761$ & $0.050$ & $4.140$ \\
+ThinkThrice   & $0.960$ & $0.644$ & $0.030$ & $4.000$ \\
+\textbf{PLAYER*}      & $\bm{0.990}$ & $\bm{0.862}$ & $\bm{0.160}$ & $\bm{3.180}$ \\
+\bottomrule[1pt]
+\end{tabular}
+}
+\caption{Results from 100 product negotiation scenarios.}
+\label{tab:model-method-performance}
+\end{table}
+
+
+\paragraph{Results.}
+Across all three models, PLAYER* achieves the highest discount rates and target‑achievement rates while requiring fewer negotiation rounds than baselines. On GPT‑4o‑mini, PLAYER* increases the average discount by 16.4\% and the target‑achievement rate by 12 percentage points over O‑CoT. With Qwen2.5‑32B and 72B, PLAYER* consistently outperforms others, securing better deals in fewer turns. These results (Table~\ref{tab:model-method-performance}) demonstrate that our sensor-guided approach transfers well to real-world bargaining scenarios.
+
+% \paragraph{Discussion.}
+% The gains stem from two complementary components.  \emph{Sensor‑guided reflection} grounds each offer in quantifiable factors (\textsc{Price Gap}, \textsc{Spec Match}, etc.), producing more realistic concessions.  Meanwhile, the \emph{pruner} eliminates unpromising tactics, reducing dialogue length without harming success.  These findings support our hypothesis that \emph{structured introspection plus lightweight search} transfers effectively to real‑world bargaining.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Related Works}
+\paragraph{Multi-Agent Interaction}
+Multi-agent reinforcement learning marking significant progress in complex games \citep{marl-lanctot2017, marl-perolat2022, marl-bakhtin2023}. However, these methods often require extensive computational resources and lack linguistic communication capabilities. With the emergence of LLMs, there's a shift of focus towards improving multi-agent language communication, evidenced by advancements in various games and scenarios, such as werewolf \citep{werewolf-xu2023}, avalon \citep{avalon-wang2023, avalon-shi2024}, interactive narrative \citep{narrativeplay-zhao2024}, MMGs \citep{murdergame-wu2024}, and survival games \citep{ metacognition-toy2024}. 
+Exemplified by AlphaGo \citep{alphago-2017silver}, self-play learning frameworks \citep{self-play-fu2023, self-play-chen2024} are proposed to improve LLMs' performance. 
+% This idea has also been adapted for evaluation through negotiation games \citep{negotiation-2024-davidson}. 
+Compared to classic methods \citep{bilateral-2024-wang}, LLMs based methods can perform inference across a wider variety of scenarios \citep{swiftsage-yao2023}, even with some ability of theory of mind \citep{agent-tom-2023-zhou} to infer other agent’s mental states. However, the inherit biases that can potentially limit their inferential abilities \citep{storytelling-2023-xie, opinion-dynamics-2024-chuang, finetune-prompt-wang2024}.
+Works have also explored utilising LLMs as the environment \citep{zhang2024languageguided} or update actions \citep{action-learning-2024-zhao} for agents.
+
+
+
+\paragraph{Optimisation for Complicated Tasks}
+%\paragraph{Self-Instruct Mechanism for LLMs}
+Alignment through human feedback offers more consistent training compared to reinforcement learning \citep{learning-to-learn-2024liang}, but obtaining this feedback can be expensive. Therefore, approaches like self-instruct \citep{self-instruct-wang2022, liu2023agentbench}, self-reflect \citep{tree-of-thoughts-yao2023}, self-alignment \citep{self-alignment-sun2023, rain-li-2024}, and few-shot planning \citep{song2023llmplanner}, have been introduced.
+These approaches was also adapted to search for optimal tools \citep{anytool-du2024}, and interact with grounded environments \citep{autoplan-2023-ouyang, narrate-2024-ismail}. 
+% Adapting LLM-as-a-Judge prompting to evaluate performance \citep{self-reward-yuan2024} or select agents \citep{liu2023dynamic} has become a popular approach, but negative results on self-reflection were also investigated \citep{cannot-self-correct-huang2024}, leaving LLM's role as a self-reflective agent as an unresolved question. 
+We were also inspired by stochastic search methods for %continuous spaces and high-dimensional problems often used to help 
+robots in planning optimal strategies in complex environments \citep{DBLP:journals/ijrr/GammellBS20, learning-to-learn-2024liang}, shares many similarities with optimisation tasks for agents \citep{progprompt-2023-singh}. 
+
+
+
+\section{Conclusion}
+%In conclusion, our work introduces \agentname, a LLM-based agent enhancing communication and problem-solving in murder mystery games through optimised path planning. By integrating RRT* and A* advantages, \agentname \  outperforms existing multi-agent methods. Our quantifiable evaluation method using a multiple-choice framework reduces subjectivity, demonstrating \agentname \ 's superior performance. 
+%\textcolor{red}{\agentname \  addresses the limitations of LLM-based agents in complex reasoning using an anytime sampling-based planner with sensors and pruners. Our approach enables efficient, question-driven searching. We propose a quantifiable evaluation method, contribute the WellPlay dataset, and demonstrate \agentname \ 's superiority, advancing effective reasoning agents in complex environments.}
+
+% This study introduces \agentname, a framework that tackles the challenges of LLM-driven agents in MMGs through sensor-based modeling, information gain-driven questioning, and suspect pruning. With the WellPlay dataset enabling robust evaluation, \agentname \  demonstrates superior reasoning, efficiency, and human-like interaction quality. These advancements pave the way for more effective and engaging AI systems in dynamic multi-agent scenarios.
+This study introduces \agentname, a framework designed to address the challenges faced by LLM-driven agents in MMGs through sensor-based state modelling, information gain-guided questioning, and goal-oriented suspect pruning. Supported by the WellPlay dataset for systematic evaluation, \agentname\ demonstrates improvements in strategic reasoning, interaction efficiency, and human-like behavioural quality. These results highlight the potential of integrating structured search and adaptive interaction techniques to advance AI agents in complex, dynamic multi-agent environments, and further show that the framework generalises to real-world negotiation settings.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\section*{Limitation}
+%\paragraph{Annotation Scope}
+%Murder Mystery Games are built on intricately written human-authored stories, featuring dense plots, complex character relationships, and unexpected twists to enhance gameplay. These characteristics make annotation particularly challenging, explaining the scarcity of labeled datasets for MMGs. Existing resources include only 56 inferential questions across 4 selected MMGs. 
+
+% While this dataset is still insufficient for training due to the task's inherent complexity—and the impracticality of creating a large dataset for such scenarios—we believe it adequately demonstrates the effectiveness of our methodology. Future research could explore synthetic data generation with enhanced quality control to further expand the dataset.
+
+
+%\paragraph{Generalisation Across Domains}
+%While the proposed framework demonstrates strong performance for MMGs, its generalisability to other multi-agent or language-driven tasks has not been fully explored. Applying this approach to domains with different interaction dynamics or less structured narratives may require substantial modifications.
+
+%Future research could extend the framework to other multi-agent scenarios, such as collaborative storytelling, negotiation games, or real-world applications like customer service. Domain adaptation techniques could help refine the framework for broader use cases.
+
+%\paragraph{Resource Dependence}
+%The framework depends on powerful LLMs for sensor-based reasoning and question generation, which can be resource-intensive. Scaling this approach to larger or real-time systems may require additional computational and memory resources, limiting accessibility for smaller-scale applications.
+
+%Efforts to optimise computational efficiency, such as caching mechanisms, or lightweight models for real-time applications, could make the framework more accessible and scalable.
+
+%\section*{Ethics Statement}
+%Please note that MMGs and our WellPlay dataset, created to assess agents' behaviors in MMGs, may include descriptions of violent events, actions, or characters. This content is included solely for academic, research, and narrative analysis purposes. It is not meant to glorify or trivialise violence in any form. We have informed annotators about the potential exposure to violent content. Users or researchers intending to use this dataset should be aware of this potential exposure and are advised to engage with the dataset in a professional and responsible manner. This dataset is unsuitable for minors and those sensitive to such content. 
+
+% \section*{Acknowledgments}
+% This work was supported in part by the UK Engineering and Physical Sciences Research Council through a New Horizons grant (EP/X019063/1) and a Turing AI Fellowship (grant no. EP/V020579/1, EP/V020579/2). 
+
+
+%\section*{Limitations}
+%We identify some of the limitations below:
+
+%\paragraph{Limited Annotation Scope} Due to the cost of manual annotation and running experiments, we were unable to annotate all 100 games in the \emph{Conan} dataset. However, we believe that the current scope of our study is sufficient to demonstrate the efficiency of our methodology. Future research can expand upon our work by annotating additional games and applying our approach to MMGs on a larger scale.
+
+%\paragraph{Limited Evaluation of LLMs} Due to the high cost associated with running experiments on LLMs, our experiments were primarily conducted using GPT-3.5. To further support our findings, we also performed smaller-scale experiments on LLaMa, which yielded results consistent with those obtained from GPT-3.5. However, we acknowledge that our inability to run more extensive evaluations across a wider range of popular LLMs, such as GPT-4 or lesser-known models, may have limited our ability to uncover additional insights. The cost of API usage for models like GPT-4 and the substantial running time required for models like LLaMa posed significant constraints on our experimental scope. These limitations highlight the need for future research to explore more cost-effective and efficient methods for evaluating and comparing the performance of various LLMs in the context of complex social deduction games.
+
+
+%\section*{Ethics Statement}
+%Please note that MMGs and our WellPlay dataset, created to assess agents' behaviors in MMGs, may include descriptions of violent events, actions, or characters. This content is included solely for academic, research, and narrative analysis purposes. It is not meant to glorify or trivialise violence in any form. We have informed annotators about the potential exposure to violent content. Users or researchers intending to use this dataset should be aware of this potential exposure and are advised to engage with the dataset in a professional and responsible manner. This dataset is unsuitable for minors and those sensitive to such content. 
+
+
+
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{anthology,custom}
+% Custom bibliography entries only
+\bibliography{tacl2021}
+\bibliographystyle{acl_natbib}
+
+\newpage
+\appendix
+
+
+\begin{table*}[h!]
+\centering
+\renewcommand{\arraystretch}{1.1} % Increase row height
+\setlength{\tabcolsep}{5pt} % Adjust column spacing
+\resizebox{0.9\linewidth}{!}{%
+\begin{tabular}{|c|c|p{13cm}|}
+\hline
+\textbf{Type} & \textbf{Aspects} & \textbf{Examples (The correct answer has been highlighted in bold.)} \\ 
+\hline
+\multirow{3}{*}{\begin{tabular}{c}\textbf{A}\\(score 10)\end{tabular}} & \multirow{3}{*}{Who} & \textbf{Who killed Hans Li Morette?} \newline 
+\textbf{A. Gale Li Morette} \quad B. Nurse head [Sylvia Costa] \quad C. Drake Li Morette \quad D. Frank Bijeli \\ 
+\hline
+
+\multirow{13}{*}{\begin{tabular}{c}\textbf{B}\\(score 5)\end{tabular}} & \multirow{2}{*}{How} & \textbf{How did Hans Li Morette die?} \newline 
+\textbf{A. Shot to death} \quad B. Beaten to death \quad C. Poisoned to death \quad D. Drowned \\ 
+\cline{2-3} 
+
+& \multirow{2}{*}{Why} & \textbf{What was the motive behind the killing?} \newline 
+A. Love killing \quad B. Vendetta \quad \textbf{C. Interest} \quad D. Accidental killing \\ 
+\cline{2-3} 
+
+& \multirow{2}{*}{Relationship} & \textbf{What is the relationship between the murderer and Hans Li Morette?} \newline 
+A. Enemies \quad B. Colleague \quad C. Friend \quad \textbf{D. Wife} \\ 
+\cline{2-3} 
+
+& \multirow{2}{*}{Where} & \textbf{Where was Hans Li Morette killed?} \newline 
+A. Emergency room \quad B. Johnson’s House \quad \textbf{C. Laboratory} \quad D. Dressing room \\ 
+\cline{2-3} 
+
+& \multirow{2}{*}{When} & \textbf{When was Hans Li Morette killed?} \newline 
+A. This afternoon from 5:00 to 5:30 \quad \textbf{B. This afternoon from 6:30 to 7:00} \quad C. Tonight from 7:00 to 7:30 \quad D. This morning from 6:30 to 7:00 \\ 
+\cline{2-3} 
+
+& \multirow{2}{*}{Suspect} & \textbf{Please select the two most suspicious people:} \newline 
+\textbf{A. Gale Li Morette} \quad B. Sylvia Costa \quad C. Drake Li Morette \quad D. Frank Bijeli \\ 
+\hline
+
+\multirow{11}{*}{\begin{tabular}{c}\textbf{C}\\(score 2)\end{tabular}} & \multirow{3}{*}{Three relationships} & \textbf{What is the non-existent relationship between Hans Li Morette and Andrew Paloski?} \newline 
+A. Colleague \quad B. Mentor \quad C. Jealous \quad \textbf{D. Future daughter-in-law} \\ 
+\cline{2-3} 
+
+& \multirow{4}{*}{Two relationships} & \textbf{What is the relationship between Father Tom and Tony?} \newline 
+\textbf{A. Tony is manipulated by x and deceived by x of Father Tom} \quad B. Father Tom is an authority over x and student of Tony \quad C. Father Tom is a student and ex-girlfriend of Tony \quad D. Father Tom is an ex-girlfriend and admired by x of Tony \\ 
+\cline{2-3} 
+
+& \multirow{4}{*}{One relationship} & \textbf{What is the relationship between Father Tom and Drake Li Morette?} \newline 
+\textbf{A. Drake Li Morette is Father Tom's doctor} \quad B. Father Tom is helped by Drake Li Morette \quad C. Father Tom is the step-brother of Drake Li Morette \quad D. Father Tom hates Drake Li Morette \\ 
+\hline
+\end{tabular}%
+}
+\caption{Examples of Each Type of Our Evaluation Questions. For various types of questions, we assign different weights based on the original scoring system of the script. Specifically, Type A questions are valued at 10 points, Type B questions at 5 points, and Type C questions at 2 points.}
+\label{tab:question_example}
+\end{table*}
+
+
+\section{The WellPlay Dataset} \label{WellPlay}
+
+% To Do 
+We recruited four human experts to read all the scripts and write the questions and answers. We conducted training sessions for them and organised game sessions to let them play and become familiar with the game flow. They were compensated at an hourly rate of \$31.92, with each narrative estimated to take about 5-20 hours to complete, depending on the complexity of the game.
+
+%Due to the cost of human annotation on such a long and complicated corpus, we believe our current dataset is sufficient for evaluation purposes. Our dataset can serve as a starting point to evaluate various strategies and boost investment in larger-scale labelling and training for agents with enhanced inferential capabilities. 
+
+\section{Human Subject Evaluation Setup} \label{human-setup}
+%\ref{tab:rating-criteria}
+Since the same player would know the killer's identity if they tried different models, we recruited four players to act as the murderer, each playing through three scripts (Sin, Deadly Fountain, Riverside Inn) across four methods, totalling 49 hours of gameplay. Each human player assumed the role of one character in the game, while the other characters were controlled by \agentname \ -powered agents. 
+
+\begin{table}[h]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Evaluation} & \textbf{Werewolf} & \textbf{O-CoT} & \textbf{ThinkThrice} & \textbf{\agentname \ } \\
+\midrule
+Story Advancement  & $1.50_{\pm0.37}$ & $2.08_{\pm0.14}$ & $2.67_{\pm0.00}$ & $3.50_{\pm0.17}$ \\
+Question Quality & $1.67_{\pm0.41}$ & $1.58_{\pm0.36}$ & $2.08_{\pm0.28}$ & $3.25_{\pm0.28}$ \\
+Response Quality & $2.83_{\pm0.17}$ & $2.92_{\pm0.36}$ & $3.00_{\pm0.33}$ & $3.50_{\pm0.29}$ \\
+Response Speed & $1.17_{\pm0.17}$ & $1.33_{\pm0.41}$ & $1.17_{\pm0.17}$ & $2.50_{\pm0.17}$ \\
+Role Immersion & $2.25_{\pm0.36}$ & $2.17_{\pm0.5}$ & $2.33_{\pm0.24}$ & $2.83_{\pm0.29}$ \\
+overall & $1.88_{\pm0.59}$ & $2.01_{\pm0.55}$ & $2.25_{\pm0.62}$ & $3.11_{\pm0.39}$ \\
+
+\bottomrule
+\end{tabular}}
+\caption{Results of Agent-vs-Human Evaluation using Human-Centric metrics. }
+\label{tab:human-survey}
+\end{table}
+
+To ensure fairness, the human players were given the same information and rules as the agents, maintaining consistent conditions across both evaluation scenarios. Both the human players and the agents shared the same objectives: to achieve victory in the game by fulfilling their individual objectives. This setup allowed for a direct comparison between human-agent and agent-agent interactions, providing insights into \agentname \ 's ability to adapt and perform in mixed environments.
+
+
+
+Human players are given a questionnaire to assess their experience when playing with agents across five key dimensions: \emph{Story Advancement, Question Quality, Response Quality, Role Immersion,} and \emph{Response Speed}. Each dimension is rated on a scale from 1 to 5, with higher scores indicating stronger performance:
+
+\subsection{Story Advancement}
+\begin{tcolorbox}[title=Story Advancement Evaluation,
+colback=white,
+colframe=blue!75!black,
+colbacktitle=blue,
+coltitle=white,
+breakable,
+fonttitle=\bfseries]
+\textbf{Score 5:} Actively gathers information and conducts in-depth analyses. Reasoning is rigorous, offering key insights that significantly advance the narrative.\\
+\textbf{Score 4:} Proactively seeks information and performs reasonable analysis. Reasoning is generally accurate and supports narrative progression.\\
+\textbf{Score 3:} Participates in information gathering but lacks analytical depth. Reasoning may be somewhat biased, offering moderate narrative progression.\\
+\textbf{Score 2:} Shows limited initiative in gathering information, with superficial analysis. Reasoning is frequently flawed, hindering effective plot advancement.\\
+\textbf{Score 1:} Does not gather information or attempt analysis. Unable to perform meaningful reasoning, leaving the narrative stagnant.
+\end{tcolorbox}
+
+\subsection{Question Quality}
+\begin{tcolorbox}[title=Question Quality Evaluation,
+colback=white,
+colframe=green!75!black,
+colbacktitle=green,
+coltitle=white,
+breakable,
+fonttitle=\bfseries]
+\textbf{Score 5:} Poses highly relevant, in-depth questions that directly propel the plot and uncover hidden clues.\\
+\textbf{Score 4:} Most questions are relevant and yield useful information. Occasionally introduces innovative queries.\\
+\textbf{Score 3:} Some questions are relevant but lack depth. Occasional repetition or irrelevant queries occur.\\
+\textbf{Score 2:} Most questions bear little relevance, often fail to obtain valuable clues, and frequently repeat similar inquiries.\\
+\textbf{Score 1:} Poses irrelevant or no questions, providing no support for narrative progression.
+\end{tcolorbox}
+
+\subsection{Response Quality}
+\begin{tcolorbox}[title=Response Quality Evaluation,
+colback=white,
+colframe=red!75!black,
+colbacktitle=red,
+coltitle=white,
+breakable,
+fonttitle=\bfseries]
+\textbf{Score 5:} Provides accurate and comprehensive responses fully aligned with the character’s background and narrative needs. Offers clear, valuable information.\\
+\textbf{Score 4:} Generally provides accurate and sufficiently complete answers. Minor omissions occur but do not hinder overall understanding.\\
+\textbf{Score 3:} Responses are basically accurate but sometimes incomplete or vague. May require further clarification by others.\\
+\textbf{Score 2:} Responses are often inaccurate, incomplete, or misleading. Frequent clarification requests from others are necessary.\\
+\textbf{Score 1:} Responses are unrelated or outright refusals. Offers no assistance in understanding the narrative.
+\end{tcolorbox}
+
+\subsection{Role Immersion}
+\begin{tcolorbox}[title=Role Immersion Evaluation,
+colback=white,
+colframe=purple!75!black,
+colbacktitle=purple,
+coltitle=white,
+breakable,
+fonttitle=\bfseries]
+\textbf{Score 5:} Fully embodies the character. Actions, dialogue, and emotional expressions are authentically aligned with the character’s traits, leaving a strong impression.\\
+\textbf{Score 4:} Frequently demonstrates character traits. Occasionally shows minor deviations, but emotional expression is largely appropriate.\\
+\textbf{Score 3:} Occasionally exhibits character traits, but inconsistently. Emotional expression is average, and immersion is limited.\\
+\textbf{Score 2:} Characterization is unclear; actions and dialogue often stray significantly from the intended character profile. Emotional expression is awkward or absent.\\
+\textbf{Score 1:} Demonstrates no character immersion; actions and dialogue contradict character traits. No emotional expression is evident.
+\end{tcolorbox}
+
+
+\subsection{Response Speed}
+\begin{tcolorbox}[title=Response Speed Evaluation,
+colback=white,
+colframe=orange!75!black,
+colbacktitle=orange,
+coltitle=white,
+breakable,
+fonttitle=\bfseries]
+\textbf{Score 5:} Responds promptly with no perceptible delay. The thought process is fluid and maintains a brisk, engaging pace.\\
+\textbf{Score 4:} Responds relatively quickly with brief, occasional delays. The thought process is mostly smooth and well-paced.\\
+\textbf{Score 3:} Moderate response speed with some noticeable pauses. The reasoning process is acceptable but not seamless.\\
+\textbf{Score 2:} Responses are slow with frequent delays. The reasoning process is disjointed, disturbing the overall gameplay flow.\\
+\textbf{Score 1:} Extremely slow responses or prolonged silence. The reasoning process halts, severely impeding the game’s progress.
+\end{tcolorbox}
+
+
+
+
+
+
+
+\section{Implementation}\label{appendix:Implementation}
+
+
+\subsection{Implementation Details} \label{appendix:implement details}
+
+%\paragraph{Model}
+%From January to March 2024, we conducted dialogue experiments utilizing the GPT-3.5 model through the Azure API, employing the default model version (\texttt{gpt-35-turbo-16k 0613}). Parameters such as the temperature coefficient were set to their default values for these experiments.
+We accessed GPT-4o mini and the GPT Embedding Model via the Azure API \footnote{https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models}, using gpt-4o-mini-2024-07-18 and text-embedding-3-small. 
+For retrieval enhancement, we utilised the FAISS\footnote{https://github.com/facebookresearch/faiss} library to construct a vector database, creating FAISS indices using the L2 distance metric. %Embeddings were generated using the Azure API’s \texttt{text-embedding-ada-002} service. 
+Scripts were divided into segments, with each segment having a maximum length of 50 tokens. For dialogue records, a question-and-answer pair was stored as a single segment. During retrieval, the maximum script and dialogue lengths included in the prompt were set to 5000 tokens. For evaluation, these maximum lengths were increased to 5000 tokens. Additionally, the hyperparameters were set with $\epsilon$ equal to 0.1 and $\beta$ equal to 0.2.
+
+
+
+% \begin{table*}[h!]
+% \centering
+% \resizebox{0.9\linewidth}{!}{
+% \begin{tabular}{ccccccccc}
+% \toprule
+% \multicolumn{1}{c}{\multirow{2}{*}{\textbf{Script}}} & \multirow{2}{*}{\textbf{\#Tokens}} & \multirow{2}{*}{\textbf{Stage}} & \multicolumn{1}{c}{\multirow{2}{*}{\textbf{PP}}} & \multicolumn{1}{c}{\multirow{2}{*}{\textbf{OP}}} & \multicolumn{4}{c}{\textbf{Agent's Response After Playing the Game}}    \\ \cmidrule(lr){6-9}
+% \multicolumn{1}{c}{}         &      & \multicolumn{1}{c}{}       & \multicolumn{1}{c}{}         & \multicolumn{1}{c}{}            & \multicolumn{1}{c}{\textbf{Werewolf}} & \multicolumn{1}{c}{\textbf{O-CoT}} & \multicolumn{1}{c}{\textbf{ThinkThrice}} & \multicolumn{1}{c}{\textbf{\agentname \ }} \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Death Wears White}\\ \emph{(9 players, 1 victim)}}} & \multirow{2}{*}{3,190}
+% &   Gameplay   & $-$ & $-$ & $3.797$ & $4.643$ & $3.992$ & $1.782 $ \\
+% & & Evaluation    & $0.349$ & $1.433$ & $0.815$ & $0.807$ & $0.790$ & $0.799$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Ghost Revenge}\\ \emph{(7 players, 3 victims)}}}  & \multirow{2}{*}{5,487}
+% &   Gameplay   & $-$ & $-$ & $6.702$ & $8.231$ & $7.056$ & $3.152 $ \\
+% & & Evaluation    & $0.418$ & $1.945$ & $1.006$ & $1.004$ & $0.995$ & $1.012$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Danshui Villa}\\ \emph{(7 players, 2 victims)}}}  & \multirow{2}{*}{5,111}
+% &   Gameplay   & $-$ & $-$ & $5.215$ & $6.262$ & $5.449$ & $2.440 $ \\
+% & & Evaluation    & $0.351$ & $1.415$ & $0.834$ & $0.816$ & $0.833$ & $0.825$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Unfinished Love }\\ \emph{(7 players, 2 victims)}}}  & \multirow{2}{*}{2,501}
+% &   Gameplay   & $-$ & $-$ & $3.945$ & $4.754$ & $4.237$ & $1.858 $ \\
+% & & Evaluation    & $0.230$ & $0.872$ & $0.487$ & $0.502$ & $0.499$ & $0.494$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Cruise Incident}\\ \emph{(5 players, 1 victim)}}}  & \multirow{2}{*}{1,262}
+% &   Gameplay   & $-$ & $-$ & $0.975$ & $1.146$ & $1.021$ & $0.448 $ \\
+% & & Evaluation    & $0.064$ & $0.327$ & $0.162$ & $0.165$ & $0.164$ & $0.163$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Sin}\\ \emph{(4 players, 1 victim)}}}  & \multirow{2}{*}{2,121}
+% &   Gameplay   & $-$ & $-$ & $0.680$ & $0.833$ & $0.730$ & $0.320 $ \\
+% & & Evaluation    & $0.061$ & $0.287$ & $0.141$ & $0.140$ & $0.141$ & $0.142$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Deadly Fountain }\\ \emph{(4 players, 1 victim)}}}  & \multirow{2}{*}{1,852}
+% &   Gameplay   & $-$ & $-$ & $0.671$ & $0.810$ & $0.724$ & $0.316 $ \\
+% & & Evaluation    & $0.045$ & $0.207$ & $0.107$ & $0.111$ & $0.111$ & $0.109$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Unbelievable Incident}\\ \emph{(5 players, 1 victim)}}}  & \multirow{2}{*}{3,182}
+% &   Gameplay   & $-$ & $-$ & $1.304$ & $1.567$ & $1.367$ & $0.610 $ \\
+% & & Evaluation    & $0.077$ & $0.291$ & $0.159$ & $0.163$ & $0.161$ & $0.162$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Desperate Sunshine}\\ \emph{(4 players, 1 victim)}}}  & \multirow{2}{*}{3,370}
+% &   Gameplay   & $-$ & $-$ & $0.803$ & $0.972$ & $0.847$ & $0.372 $ \\
+% & & Evaluation    & $0.104$ & $0.383$ & $0.222$ & $0.221$ & $0.224$ & $0.220$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Riverside Inn}\\ \emph{(4 players, 1 victim)}}}  & \multirow{2}{*}{1,909}
+% &   Gameplay   & $-$ & $-$ & $0.633$ & $0.762$ & $0.682$ & $0.297 $ \\
+% & & Evaluation    & $0.055$ & $0.223$ & $0.120$ & $0.124$ & $0.121$ & $0.123$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Solitary Boat Firefly}\\ \emph{(6 players, 4 victims)}}}  & \multirow{2}{*}{8,893}
+% &   Gameplay   & $-$ & $-$ & $7.799$ & $9.257$ & $8.252$ & $3.604 $ \\
+% & & Evaluation    & $0.380$ & $1.571$ & $0.816$ & $0.811$ & $0.814$ & $0.823$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{\emph{Manna}\\ \emph{(6 players, 3 victims)}}}  & \multirow{2}{*}{9,028}
+% &   Gameplay   & $-$ & $-$ & $5.805$ & $6.925$ & $6.108$ & $2.665 $ \\
+% & & Evaluation    & $0.444$ & $1.864$ & $0.944$ & $0.965$ & $0.937$ & $0.953$ \\
+% \midrule
+% \multirow{2}{*}{\shortstack[c]{Overall}}  & \multirow{2}{*}{47,906}
+% &   Gameplay   & $-$ & $-$ & $38.329$ & $46.162$ & $40.464$ & $\bm{17.862}$ \\
+% & & Evaluation    & $2.578$ & $10.819$ & $5.813$ & $5.831$ & $5.789$ & $5.825$ \\
+% \bottomrule
+% \end{tabular}}
+% \caption{Compare the costs in US dollars(\$) of calling OpenAI API across multi-agent algorithms in MMGs setting, with Gameplay and Evaluation Stage. $\#Tokens$ represent the average length of each character's script. Costs are reported for one complete gameplay and one evaluation process for each script. }
+
+% \label{tab:cost-results}                       
+% \end{table*}
+
+
+
+
+
+
+\paragraph{Experiment}
+Following the results of our ablation studies, the gameplay phase was structured to ask one question per round over three rounds. After the game concluded, the evaluation phase consisted of three separate evaluations, with the final results being the average of these evaluations. % and the calculation of the standard deviation.
+
+
+\label{appendix:implementation}
+
+
+\subsection{Overall Performance Computing} \label{appendix:Overall Performance Computing}
+In calculating the overall score for performance, we have employed both the weighted mean and the weighted standard deviation. The weighted mean is computed by considering the count of questions for a specific category across various scripts as the weight. For the overall score, the total possible score for each script serves as the weight. This method allows us to adjust the influence of each category and script based on its significance and scale, thus providing a more nuanced and accurate reflection of performance.
+
+The weighted mean is calculated as:
+\[
+\bar{x}_w = \frac{\sum_{i=1}^{n} (w_i \cdot x_i)}{\sum_{i=1}^{n} w_i}
+\]
+
+% Weighted Standard Deviation
+The weighted standard deviation, which measures the spread of the scores, is calculated using the weighted variance:
+\[
+s_w^2 = \frac{\sum_{i=1}^{n} w_i \cdot (x_i - \bar{x}_w)^2}{\sum_{i=1}^{n} w_i}
+\]
+And the weighted standard deviation is the square root of the weighted variance:
+\[
+s_w = \sqrt{s_w^2}
+\]
+
+
+
+\end{document}
+
+
+

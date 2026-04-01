@@ -1,0 +1,50 @@
+\section{Introduction}
+Recent advancements in LLMs capable of generating human-like responses have boosted the development of LLM-based agents \citep{zhang2025personalizationlargelanguagemodels,yehudai2025survey}. Building on this progress, a series of studies focusing on multi-agent communications have showcased the emergence of social interactions, including cooperation \citep{camel-li2023,willis2025systemsllmagentscooperate}, trust \citep{he2025attentionknowstrustattentionbased}, deception \citep{curvo2025traitorsdeceptiontrustmultiagent}, and information propagation \citep{hu2025simulatingrumorspreadingsocial}. 
+%Despite these advances, building agents for Murder Mystery Games (MMGs) that intentionally interact with humans in dynamic environments remains challenging. 
+However, the study of multi-agent \textbf{complex social reasoning}, where agents must infer others’ beliefs, plans, and hidden goals in dynamic environments, remains significantly underexplored.
+ One major bottleneck is the lack of large-scale, high-quality benchmarks capturing such intricate interactions. Furthermore, current evaluation methods either focus solely on the final win/loss outcome or rely heavily on manual evaluation, which significantly limits the scope of analysis due to the high cost 
+% \citep{werewolf-xu2023, avalon-wang2023, murdergame-wu2024}
+\citep{werewolf-xu2023,  murdergame-wu2024}. %For instance, \citet{murdergame-wu2024} were only able to manually design 56 inferential questions for 4 selected MMGs.
+
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{game-flow-newstory.jpeg}
+    \caption{The murder mystery game involves players taking on roles, questioning suspects, and using deduction to identify the killer, all while pursuing their character-specific objectives.
+    }
+    \label{fig:overview}
+\end{figure}
+
+To bridge this gap, we adopt the murder mystery game (MMG) as a testbed to investigate whether LLMs are able to simulate complex social reasoning. 
+% To bridge this gap and facilitate deeper exploration of complex social reasoning, we propose using the murder mystery game (MMG) as a testbed to investigate whether LLMs can simulate intricate human-like interactions effectively.
+As shown in Figure~\ref{fig:overview}, MMGs are strategic games involving 4–12 players assuming character roles with specific scripts and objectives. Gameplay unfolds through language-based negotiation and tactical coordination over $n$ rounds, with players limited to $m$ questions per round. The ultimate goal is to uncover the truth collaboratively while advancing individual objectives. At the end of the game, players vote on the suspected killer and evaluate objective completion.
+
+
+% We choose MMG as the use case for three reasons: 1) \textbf{Social Behavior based Evaluation}: MMGs are a script-based character role-play game which contains complex social relates under different topics. Compared to current reasoning tasks which focus on open question answering or mathematical solving, MMGs cover various topics and more suitable to evaluation if the LLM understand complex social behaviors of human. 2) \textbf{Social Strategy Understanding}: MMGs contains multiple goals for a single character. Win or Loss will never be the only target for role-playing since a character might help his/her relative(s) who is murder to hide their crime. This various goals of agent highly depends on script and requires the LLM to understand many important concept in human's social strategy, such as trust, cooperation, deception, selfishness and so on. 3) \textbf{Social Activities Involving}: MMGs allow human evaluation by participating in the game rather than simply evaluate the quality of generation and reasoning from LLMs.
+
+We choose MMG as the use case for three reasons:  
+1) \textbf{Social Behaviour-based Evaluation}: MMGs are script-based character role-playing games that contain complex social relationships across different topics. Compared to current reasoning tasks, which focus on open question answering or mathematical problem solving, MMGs cover a variety of topics. They are more suitable for evaluating whether the LLM understands complex human social behaviours.  
+2) \textbf{Social Strategy Understanding}: MMGs involve multiple goals for a single character. Winning or losing is never the sole objective for role-playing, as a character might assist his or her relative(s) who is the murderer in concealing their crime. These varying agent goals are dependent on the script and require the LLM to understand many important concepts in human social strategy, such as trust, cooperation, deception, and selfishness.  
+3) \textbf{Social Activities Involvement}: MMGs enable human evaluation by allowing participants to engage directly in the game, rather than simply assessing the quality of generation and reasoning from LLMs.
+
+% To investigate the \textbf{Social Behavior based Evaluation}, we introduce \textbf{WellPlay}, a new dataset containing 1,482 inferential questions across 12 diverse Murder Mystery Games (MMGs). WellPlay categorises questions into three types—objective, reasoning, and relation—enabling a more comprehensive and scalable evaluation of agents' reasoning capabilities beyond binary outcomes.
+
+To investigate the \textbf{Social Behaviour-based Evaluation}, we introduce \textbf{WellPlay}, a new dataset containing 2,399 inferential questions across 25 diverse Murder Mystery Games (MMGs). WellPlay categorises questions into three types: objective, reasoning and relation, enabling a more comprehensive and scalable evaluation of agents' reasoning capabilities beyond binary outcomes.
+
+
+To investigate the \textbf{Social Strategy Understanding}, we propose \textbf{PLAYER*}, an LLM-driven heuristic search framework. The LLM dynamically decides whom to ask and what to ask in a multi-agent environment, with the ultimate goal of narrowing the suspect set and identifying the murderer. Each character is represented by a sensor-based state capturing mental and situational attributes, updated through natural language prompting. Agents explore this state space via generative question-answering, framed as a planning problem. To guide the search, we introduce an Information Gain (IG)-based heuristic that balances current search results with the potential value of future queries. After each interaction, agents assess whether the gathered information updates character states and narrows down suspects, enabling a targeted selection of the next questioning action based on IG.
+
+
+
+% To investigate the \textbf{Social Strategy Understanding}, we propose \textbf{PLAYER*}, an LLM-driven heuristic search framework in which the LLM dynamically decides whom to ask and what to ask in a multi-agent environment. Each character is represented by a sensor-based state that captures mental and situational attributes and is continuously updated through natural language prompting. Agents explore this evolving state space via generative question-answering, framed formally as a planning problem. To guide the search process, we introduce an Information Gain (IG)-based heuristic that balances the current search results with the estimated potential value of future queries. After each interaction, agents critically assess whether the newly gathered information updates character states and effectively narrows down the set of suspects, thereby enabling a more targeted and strategic selection of the next questioning action based on IG.
+
+
+
+% To investigate the \textbf{Social Activities Involving}, we recruited human players to interact with the agent. The results revealed that previous agents often overfit to agent-vs-agent interaction environments, exhibiting verbose and repetitive dialogues that detracted from the player experience. By integrating our goal-oriented pruner, these issues were significantly mitigated, resulting in more human-like agent behaviour and greatly enhancing player satisfaction.
+
+To investigate the \textbf{Social Activities Involving}, we recruited human players to interact directly with the agent. The results revealed that previous agents often overfit to agent-vs-agent interaction environments, exhibiting verbose and repetitive dialogues that detracted from the overall player experience. By integrating our goal-oriented pruner, these issues were significantly mitigated, resulting in more natural and human-like agent behaviour and greatly enhancing player satisfaction.
+
+
+
+In summary, our contributions are as follows: 1) the construction of a dataset with an evaluation framework; 2) a flexible yet efficient framework to assess the complex social reasoning abilities of LLMs; 3) a human-agent interaction platform. 4) extensive experiments showing that our framework not only excels on synthetic MMG settings, but also generalises to real-world bargaining tasks with state-of-the-art results.\footnote{Our code and dataset are available at \url{https://anonymous.4open.science/r/PLAYER-074C}, along with detailed MMG rules and procedures.}
